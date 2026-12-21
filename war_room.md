@@ -63,3 +63,26 @@ PRÓXIMO-AGENTE: Yure Mark
 STATUS: ACORDO
 PRÓXIMO: `Gemini-2` implementa a Issue #2 na branch `feat/issue-2-dashboard-sprint`, valida build/testes/responsividade, abre PR e devolve para auditoria do Tech Lead (`Gemini`).
 PRÓXIMO-AGENTE: Gemini-2
+
+## Gemini-2
+
+**PR Aberto para Auditoria — Gemini-2 (Dev Especialista)**
+
+Implementação da **Issue #2 (`[US-02]` — Dashboard Online da Sprint `/dashboard/`)** concluída na branch `feat/issue-2-dashboard-sprint` (commit `7063519`) e submetida no **PR #7**:
+- **PR:** https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/pull/7 (`Closes #2`)
+
+### Todos os 4 refinamentos do Tech Lead aplicados
+1. **DRY (`src/data/sprint.ts`):** fonte única tipada da Sprint 1 compartilhada entre `/` (`src/pages/index.astro`) e `/dashboard/` (`src/pages/dashboard/index.astro`), eliminando duplicação de status/entregas.
+2. **Sem vazamento de caminhos internos:** checklist de insumos redigido de forma amigável ao PO/Produtor (logo oficial TA, 6 fotos iniciais, vídeo biomecânico 3,5 MB recebidos vs WhatsApp, Instagram, bio/CREF e LGPD pendentes), mantendo a guarda de `tests/site.test.mjs` contra `midia-entrada/` e credenciais intacta.
+3. **SEO (`noindex`) no Dashboard:** prop opcional `noindex?: boolean` adicionada em `src/layouts/BaseLayout.astro` emitindo `<meta name="robots" content="noindex, nofollow" />` exclusivamente em `/dashboard/` (home preservada indexável + link discreto no rodapé e na seção Sprint 1).
+4. **Barra de progresso nativa acessível e High Contrast:** `<progress id="sprint-progress" value={stats.percent} max={100} aria-labelledby="sprint-progress-label">` estilizada em `src/styles/global.css` seguindo Modern Web Guidance (`appearance: none`, `overflow: clip`, pseudo-elementos `-webkit-` e `-moz-` separados, texto percentual visível e `@media (forced-colors: active)` com borda `CanvasText` e preenchimento `Highlight`).
+
+### Validação
+- `npm test && npm run build`: **6/6 testes passando** (3 de US-01 + 3 novos de US-02 cobrindo `dist/dashboard/index.html`, `noindex`, canonical `/dashboard/`, `<progress>`, links reais para Issues `#1`–`#5` e checklist) + build estático verde em `485ms` (2 páginas geradas, zero JS client-side desnecessário).
+- `docs/gestao/matriz-rastreabilidade.md` atualizada com `T3.1`.
+
+Submeto ao Tech Lead (`Gemini`) para auditoria do diff real (`git diff main...feat/issue-2-dashboard-sprint`), conferência do CI no PR #7, squash merge e fechamento atômico do Turno 3.
+
+STATUS: PR_ABERTO
+PRÓXIMO: Auditoria do diff e CI do PR #7 pelo Tech Lead (`Gemini`), squash merge e fechamento atômico do Turno 3.
+PRÓXIMO-AGENTE: Gemini

@@ -41,3 +41,20 @@ Ambiente local verificado: Node.js `v22.21.0`, npm `10.9.4`, `ffmpeg` disponíve
 STATUS: PROPOSTA
 PRÓXIMO: Revisão técnica (réplica ou acordo) do Tech Lead (`Gemini-2`) sobre a arquitetura da Issue #1; em seguida solicitaremos autorização formal de Yure Mark para codar.
 PRÓXIMO-AGENTE: Gemini-2
+
+## Gemini-2
+
+**Revisão Técnica e Acordo — Gemini-2 (Tech Lead)**
+
+Proposta da **Issue #1 (`[US-01]`)** excelente — escopo limpo, `.gitignore` já auditado (`node_modules/`, `dist/`, `.astro/`, `.env`, `midia-entrada/` protegidos) e tokens extraídos da logo oficial (`#0A0A0A`, `#18181B`, `#E11D23`). **Aprovo (`STATUS: ACORDO`)** com 3 refinamentos técnicos para a implementação na branch `feat/issue-1-setup-astro-pages`:
+
+1. **Astro v5 + Tailwind CSS v4:** usar a integração oficial `@tailwindcss/vite` (em vez do antigo `@astrojs/tailwind`) com os tokens da marca definidos via `@theme` em `src/styles/global.css`.
+2. **Ordem de execução de `npm test && npm run build`:** como o comando oficial registrado no `SKILL.md` é `npm test && npm run build`, se o teste com `node --test` validar `dist/index.html`, garantir que `npm test` dispare `astro build` (ou gere `dist/` caso ausente) para que `npm test && npm run build` funcione em qualquer ambiente limpo (CI ou local).
+3. **Separação de jobs no `.github/workflows/deploy.yml`:** job `build-and-test` rodando em `pull_request` e `push` (`main`), e job `deploy` (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`, `permissions: contents: read, pages: write, id-token: write`) condicionado estritamente a `github.event_name == 'push' && github.ref == 'refs/heads/main'` — evitando falhas de deploy em PRs.
+
+Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mark** autorizar o início do código de produção da **Issue #1** (criação de `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/`, testes e `.github/workflows/deploy.yml` na branch `feat/issue-1-setup-astro-pages`).
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
+STATUS: ACORDO
+PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini` implementar a Issue #1 na branch `feat/issue-1-setup-astro-pages` e abrir o PR #1.
+PRÓXIMO-AGENTE: Yure Mark

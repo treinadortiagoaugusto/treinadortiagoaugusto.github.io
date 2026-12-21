@@ -1,135 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { STATUS_LABELS, USER_STORIES } from '../data/sprint';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Methodology from '../components/Methodology.astro';
+import Services from '../components/Services.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
 ---
 
 <BaseLayout
   title="Treinador Tiago Augusto | Personal Trainer"
-  description="Site oficial do Treinador Tiago Augusto — Personal Trainer. Treinamento de alta performance com foco em biomecânica, consistência e resultados reais."
+  description="Portfólio oficial do Treinador Tiago Augusto — Personal Trainer. Treinamento personalizado, biomecânica aplicada, consultoria online e acompanhamento presencial."
   canonicalPath="/"
 >
-  <section class="relative overflow-hidden border-b border-brand-border/70">
-    <div
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(225,29,35,0.22),transparent_55%)]"
-      aria-hidden="true"
-    ></div>
-
-    <div class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <p class="inline-flex items-center gap-2 rounded-full border border-brand-red/50 bg-brand-surface px-3.5 py-1.5 text-xs font-semibold tracking-widest text-brand-text uppercase">
-        <span class="h-2 w-2 rounded-full bg-brand-red" aria-hidden="true"></span>
-        Personal Trainer · Alta Performance
-      </p>
-
-      <h1
-        id="conteudo-principal"
-        tabindex="-1"
-        class="mt-6 max-w-3xl text-5xl font-extrabold tracking-tight text-white uppercase sm:text-7xl"
-      >
-        Treinador <span class="text-brand-red">Tiago Augusto</span>
-      </h1>
-
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-muted sm:text-xl">
-        Treinamento físico personalizado com precisão biomecânica, acompanhamento próximo e foco
-        em evolução mensurável. Esta é a fundação oficial da Sprint 1 publicada em{' '}
-        <code class="rounded bg-brand-graphite px-1.5 py-0.5 text-sm text-brand-text">
-          treinadortiagoaugusto.github.io
-        </code>
-        .
-      </p>
-
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a
-          href="#metodologia"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-red-strong px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-red"
-        >
-          Conhecer a proposta
-        </a>
-        <a
-          href="#sprint"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-border bg-brand-surface px-6 py-3 text-base font-semibold text-brand-text transition-colors hover:border-brand-red"
-        >
-          Ver entregas da Sprint 1
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="metodologia" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-    <div class="max-w-2xl">
-      <h2 class="text-3xl font-bold tracking-wide text-white uppercase sm:text-4xl">
-        Base Técnica Preparada para Performance
-      </h2>
-      <p class="mt-3 text-base leading-relaxed text-brand-muted">
-        Arquitetura estática com zero JavaScript desnecessário, tokens oficiais derivados da
-        identidade visual TA (preto absoluto, grafite metálico e vermelho performance) e pipeline
-        automatizado de qualidade.
-      </p>
-    </div>
-
-    <ul class="mt-10 grid gap-6 sm:grid-cols-3">
-      <li class="rounded-xl border border-brand-border bg-brand-surface p-6">
-        <h3 class="text-2xl font-bold text-white uppercase">Velocidade Mobile</h3>
-        <p class="mt-2 text-sm leading-relaxed text-brand-muted">
-          HTML estático otimizado para carregamento imediato em conexões móveis vindas do Instagram
-          e WhatsApp.
-        </p>
-      </li>
-      <li class="rounded-xl border border-brand-border bg-brand-surface p-6">
-        <h3 class="text-2xl font-bold text-white uppercase">Mídia Otimizada</h3>
-        <p class="mt-2 text-sm leading-relaxed text-brand-muted">
-          Estrutura pronta para fotos em WebP/AVIF e vídeos biomecânicos leves sem degradar LCP ou
-          CLS.
-        </p>
-      </li>
-      <li class="rounded-xl border border-brand-border bg-brand-surface p-6">
-        <h3 class="text-2xl font-bold text-white uppercase">Acessibilidade AA</h3>
-        <p class="mt-2 text-sm leading-relaxed text-brand-muted">
-          Landmarks semânticos, hierarquia de títulos, contraste validado e suporte a navegação por
-          teclado.
-        </p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="sprint" class="border-t border-brand-border/70 bg-brand-surface/60">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 class="text-3xl font-bold tracking-wide text-white uppercase sm:text-4xl">
-            Roadmap da Sprint 1
-          </h2>
-          <p class="mt-3 max-w-2xl text-base text-brand-muted">
-            Entregas incrementais rastreadas por Issues e Pull Requests sob governança AgLoop.
-          </p>
-        </div>
-        <a
-          href="/dashboard/"
-          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-black px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-red"
-        >
-          Abrir Dashboard completo
-        </a>
-      </div>
-
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          USER_STORIES.map((item) => (
-            <li class="flex flex-col justify-between rounded-xl border border-brand-border bg-brand-black p-5">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-display text-sm font-bold tracking-widest text-brand-red uppercase">
-                    {item.code}
-                  </span>
-                  <span class="rounded-md border border-brand-border bg-brand-graphite px-2.5 py-0.5 text-xs font-medium text-brand-text">
-                    {STATUS_LABELS[item.status]}
-                  </span>
-                </div>
-                <h3 class="mt-3 text-xl font-bold text-white">{item.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-brand-muted">{item.summary}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+  <Hero />
+  <About />
+  <Methodology />
+  <Services />
+  <Faq />
+  <ContactBanner />
 </BaseLayout>

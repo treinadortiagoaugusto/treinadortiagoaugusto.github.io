@@ -1,0 +1,75 @@
+---
+import { TRAINER_PROFILE } from '../data/profile';
+
+const { services } = TRAINER_PROFILE;
+---
+
+<section id="modalidades" class="border-b border-brand-border/70 bg-brand-surface/50">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold tracking-widest text-brand-red uppercase">{services.eyebrow}</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-wide text-white uppercase sm:text-5xl">
+        {services.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-brand-muted">{services.intro}</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      {
+        services.items.map((service) => (
+          <article
+            class:list={[
+              'flex flex-col justify-between rounded-2xl border p-6 sm:p-7',
+              service.featured
+                ? 'border-brand-red bg-brand-black shadow-[0_0_40px_rgba(225,29,35,0.12)]'
+                : 'border-brand-border bg-brand-black',
+            ]}
+          >
+            <div>
+              <span
+                class:list={[
+                  'inline-flex rounded-full border px-3 py-1 text-xs font-semibold tracking-wider uppercase',
+                  service.featured
+                    ? 'border-brand-red/60 bg-brand-red/15 text-brand-text'
+                    : 'border-brand-border bg-brand-graphite text-brand-muted',
+                ]}
+              >
+                {service.tag}
+              </span>
+
+              <h3 class="mt-4 text-3xl font-bold tracking-wide text-white uppercase">
+                {service.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-brand-muted">{service.description}</p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-brand-border/70 pt-5 text-sm text-brand-text">
+                {service.deliverables.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 font-bold text-brand-red" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <a
+                href="#contato"
+                class:list={[
+                  'inline-flex min-h-12 w-full items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors',
+                  service.featured
+                    ? 'bg-brand-red-strong text-white hover:bg-brand-red'
+                    : 'border border-brand-border bg-brand-surface text-white hover:border-brand-red',
+                ]}
+              >
+                {service.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

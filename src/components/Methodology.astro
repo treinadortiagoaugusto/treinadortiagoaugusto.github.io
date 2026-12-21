@@ -1,0 +1,38 @@
+---
+import { TRAINER_PROFILE } from '../data/profile';
+
+const { methodology } = TRAINER_PROFILE;
+---
+
+<section id="metodologia" class="border-b border-brand-border/70">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold tracking-widest text-brand-red uppercase">
+        {methodology.eyebrow}
+      </p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-wide text-white uppercase sm:text-5xl">
+        {methodology.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-brand-muted">{methodology.intro}</p>
+    </div>
+
+    <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        methodology.pillars.map((pillar) => (
+          <li class="flex flex-col rounded-2xl border border-brand-border bg-brand-surface p-6 transition-colors hover:border-brand-red/70">
+            <span
+              class="font-display text-4xl font-extrabold tracking-wider text-brand-red"
+              aria-hidden="true"
+            >
+              {pillar.number}
+            </span>
+            <h3 class="mt-4 text-2xl font-bold tracking-wide text-white uppercase">
+              {pillar.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-brand-muted">{pillar.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

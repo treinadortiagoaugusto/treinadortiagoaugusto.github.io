@@ -6,6 +6,7 @@ import { join } from 'node:path';
 const distDir = join(process.cwd(), 'dist');
 const indexHtmlPath = join(distDir, 'index.html');
 const dashboardHtmlPath = join(distDir, 'dashboard', 'index.html');
+const privacyHtmlPath = join(distDir, 'privacidade', 'index.html');
 
 function collectFiles(dir) {
   const entries = readdirSync(dir);
@@ -208,5 +209,71 @@ describe('Pipeline de mídia otimizada e galeria (US-04)', () => {
         `Imagem otimizada ${imgFile} não pode exceder 300 KB (atual: ${(bytes / 1024).toFixed(1)} KB)`
       );
     }
+  });
+});
+
+describe('Conversão (WhatsApp), SEO/OpenGraph e Conformidade LGPD (US-05)', () => {
+  it('gera og-image.jpg (< 200 KB), sitemap.xml (sem /dashboard/) e robots.txt com Sitemap', () => {
+    const ogImagePath = join(distDir, 'og-image.jpg');
+    const sitemapPath = join(distDir, 'sitemap.xml');
+    const robotsPath = join(distDir, 'robots.txt');
+
+    assert.ok(existsSync(ogImagePath), 'dist/og-image.jpg deve existir');
+    assert.ok(statSync(ogImagePath).size < 200 * 1024, 'og-image.jpg deve pesar menos de 200 KB');
+
+    assert.ok(existsSync(sitemapPath), 'dist/sitemap.xml deve existir');
+    const sitemap = readFileSync(sitemapPath, 'utf-8');
+    assert.match(sitemap, /https:\/\/treinadortiagoaugusto\.github\.io\//);
+    assert.match(sitemap, /https:\/\/treinadortiagoaugusto\.github\.io\/privacidade\//);
+    assert.doesNotMatch(sitemap, /\/dashboard\//, 'sitemap.xml não deve listar /dashboard/ (noindex)');
+
+    const robots = readFileSync(robotsPath, 'utf-8');
+    assert.match(
+      robots,
+      /Sitemap:\s*https:\/\/treinadortiagoaugusto\.github\.io\/sitemap\.xml/i,
+      'robots.txt deve referenciar sitemap.xml'
+    );
+  });
+
+  it('renderiza CTAs WhatsApp válidos, OpenGraph/Twitter e JSON-LD factual na Home', () => {
+    const html = readFileSync(indexHtmlPath, 'utf-8');
+    assert.match(
+      html,
+      /property="og:image"[^>]+content="https:\/\/treinadortiagoaugusto\.github\.io\/og-image\.jpg"/i,
+      'Deve declarar og:image com URL absoluta'
+    );
+    assert.match(html, /name="twitter:card"[^>]+content="summary_large_image"/i, 'Deve declarar twitter:card');
+    assert.match(html, /id="whatsapp-float"/i, 'Home deve renderizar botão flutuante WhatsApp');
+
+    const waLinks = html.match(/href="https:\/\/wa\.me\/\d{10,15}\?text=[^"]+"/gi) ?? [];
+    assert.ok(waLinks.length >= 5, 'Home deve conter links wa.me válidos com mensagem pré-preenchida');
+
+    const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    assert.ok(jsonLdMatch, 'Home deve incluir bloco JSON-LD estruturado');
+    const parsed = JSON.parse(jsonLdMatch[1]);
+    assert.equal(parsed['@type'], 'Person', 'JSON-LD deve declarar @type Person');
+    assert.equal(parsed.url, 'https://treinadortiagoaugusto.github.io/');
+    if ('sameAs' in parsed) {
+      assert.ok(Array.isArray(parsed.sameAs) && parsed.sameAs.length > 0, 'sameAs não pode estar vazio');
+    }
+
+    assert.match(html, /href="\/privacidade\/"/i, 'Rodapé deve conter link para /privacidade/');
+  });
+
+  it('gera página /privacidade/ (LGPD) e omite botão flutuante em /dashboard/ e /privacidade/', () => {
+    assert.ok(existsSync(privacyHtmlPath), 'dist/privacidade/index.html deve existir');
+    const privacyHtml = readFileSync(privacyHtmlPath, 'utf-8');
+    const h1Matches = privacyHtml.match(/<h1[\s>]/gi) ?? [];
+    assert.equal(h1Matches.length, 1, '/privacidade/ deve ter exatamente um <h1>');
+    assert.match(privacyHtml, /LGPD/i, '/privacidade/ deve tratar explicitamente da LGPD');
+    assert.match(
+      privacyHtml,
+      /rel="canonical"[^>]+href="https:\/\/treinadortiagoaugusto\.github\.io\/privacidade\/"/i
+    );
+    assert.doesNotMatch(privacyHtml, /id="whatsapp-float"/i, '/privacidade/ não deve exibir botão flutuante');
+
+    const dashboardHtml = readFileSync(dashboardHtmlPath, 'utf-8');
+    assert.doesNotMatch(dashboardHtml, /id="whatsapp-float"/i, '/dashboard/ não deve exibir botão flutuante');
+    assert.doesNotMatch(dashboardHtml, /application\/ld\+json/i, '/dashboard/ não deve emitir JSON-LD da Home');
   });
 });

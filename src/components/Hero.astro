@@ -36,10 +36,12 @@ import { TRAINER_PROFILE } from '../data/profile';
 
       <div class="mt-9 flex flex-wrap gap-3 sm:gap-4">
         <a
-          href="#contato"
+          href={TRAINER_PROFILE.contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-red-strong px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-red"
         >
-          Quero avaliar meu treino
+          Falar no WhatsApp
         </a>
         <a
           href="#metodologia"

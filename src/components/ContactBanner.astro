@@ -21,22 +21,15 @@ const { contact } = TRAINER_PROFILE;
       </p>
 
       <div class="mt-8 flex flex-wrap justify-start gap-3 sm:justify-center sm:gap-4">
-        {
-          contact.whatsappHref ? (
-            <a
-              href={contact.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-red-strong px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-red"
-            >
-              Chamar no WhatsApp
-            </a>
-          ) : (
-            <span class="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-red/50 bg-brand-red/15 px-6 py-3 text-sm font-semibold text-brand-text">
-              WhatsApp oficial — em ativação (US-05)
-            </span>
-          )
-        }
+        <a
+          href={contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#15803d] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#166534]"
+        >
+          <span>Chamar no WhatsApp</span>
+          <span class="text-sm font-normal opacity-90">({contact.whatsappDisplay})</span>
+        </a>
 
         {
           contact.instagramHref ? (
@@ -50,14 +43,22 @@ const { contact } = TRAINER_PROFILE;
             </a>
           ) : (
             <span class="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-border bg-brand-surface px-6 py-3 text-sm font-semibold text-brand-muted">
-              Instagram oficial — em ativação (US-05)
+              Instagram oficial — em ativação
             </span>
           )
         }
       </div>
 
       <p class="mx-auto mt-6 max-w-xl text-xs leading-relaxed text-brand-muted">
-        {contact.channelsNotice}
+        {!contact.instagramHref && `${contact.instagramPendingNote} `}
+        Nenhum dado pessoal é armazenado neste site. Consulte nosso{' '}
+        <a
+          href="/privacidade/"
+          class="font-medium text-brand-text underline decoration-brand-border underline-offset-4 hover:text-white hover:decoration-brand-red"
+        >
+          Aviso de Privacidade e LGPD
+        </a>
+        .
       </p>
     </div>
   </div>

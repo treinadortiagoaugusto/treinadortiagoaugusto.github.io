@@ -12,12 +12,34 @@ export interface TrainingService {
   featured?: boolean;
   deliverables: string[];
   ctaLabel: string;
+  whatsappMessage: string;
 }
 
 export interface FaqItem {
   question: string;
   answer: string;
 }
+
+// Ajuste em 1 linha caso o PO confirme inclusão do 9º dígito (ex.: '5561999993632')
+export const WHATSAPP_DIGITS = '556199993632';
+export const WHATSAPP_DISPLAY = '+55 61 9999-3632';
+
+// Preencha apenas com o usuário sem '@' (ex.: 'treinadortiagoaugusto') após confirmação oficial do PO
+export const INSTAGRAM_HANDLE: string | null = null;
+
+export function buildWhatsAppUrl(message: string, phoneDigits: string = WHATSAPP_DIGITS): string {
+  const cleanDigits = phoneDigits.replace(/\D/g, '');
+  return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildInstagramUrl(handle: string | null = INSTAGRAM_HANDLE): string | null {
+  if (!handle) return null;
+  const cleanHandle = handle.trim().replace(/^@+/, '');
+  return cleanHandle ? `https://instagram.com/${cleanHandle}` : null;
+}
+
+const DEFAULT_WHATSAPP_MESSAGE =
+  'Olá Tiago! Vi seu portfólio oficial e gostaria de conversar sobre acompanhamento de treino.';
 
 export const TRAINER_PROFILE = {
   brandName: 'Treinador Tiago Augusto',
@@ -45,7 +67,7 @@ export const TRAINER_PROFILE = {
       { label: 'Atuação', value: 'Treinamento Presencial e Consultoria Online' },
       { label: 'Especialidades', value: 'Hipertrofia, Força, Condicionamento e Biomecânica' },
       { label: 'Registro CREF', value: 'Em atualização pelo PO (informação oficial em breve)' },
-      { label: 'Região de atendimento', value: 'Presencial sob consulta · Online para todo o Brasil' },
+      { label: 'Região de atendimento', value: 'Presencial (DF / sob consulta) · Online para todo o Brasil' },
     ],
   },
   methodology: {
@@ -99,6 +121,8 @@ export const TRAINER_PROFILE = {
           'Ajustes imediatos para conforto articular e performance',
         ],
         ctaLabel: 'Consultar horários presenciais',
+        whatsappMessage:
+          'Olá Tiago! Tenho interesse no Treinamento Presencial 1:1 e gostaria de consultar horários disponíveis.',
       },
       {
         id: 'consultoria-online',
@@ -114,6 +138,8 @@ export const TRAINER_PROFILE = {
           'Canal direto de acompanhamento com o treinador',
         ],
         ctaLabel: 'Quero a consultoria online',
+        whatsappMessage:
+          'Olá Tiago! Gostaria de saber como funciona a Consultoria Online de treinamento.',
       },
       {
         id: 'avaliacao',
@@ -128,6 +154,8 @@ export const TRAINER_PROFILE = {
           'Recomendações práticas de aquecimento e mobilidade',
         ],
         ctaLabel: 'Solicitar avaliação',
+        whatsappMessage:
+          'Olá Tiago! Quero agendar uma Avaliação & Periodização para evoluir meus treinos.',
       },
     ] satisfies TrainingService[],
   },
@@ -158,7 +186,7 @@ export const TRAINER_PROFILE = {
       {
         question: 'Como funciona o primeiro passo para iniciar o acompanhamento?',
         answer:
-          'Basta solicitar uma avaliação inicial. Levantamos seus objetivos, histórico físico, disponibilidade e preferências para indicar o formato ideal e montar o plano sob medida.',
+          'Basta chamar no WhatsApp para solicitar uma avaliação inicial. Levantamos seus objetivos, histórico físico, disponibilidade e preferências para indicar o formato ideal e montar o plano sob medida.',
       },
     ] satisfies FaqItem[],
   },
@@ -166,10 +194,11 @@ export const TRAINER_PROFILE = {
     eyebrow: 'Próximo Passo',
     heading: 'Pronto para elevar o nível do seu treino?',
     description:
-      'Fale diretamente com o Treinador Tiago Augusto para alinhar seu objetivo, rotina e melhor formato de acompanhamento.',
-    channelsNotice:
-      'Canais diretos oficiais de WhatsApp e Instagram serão ativados na etapa final da Sprint 1 (US-05) assim que confirmados pelo PO.',
-    whatsappHref: null as string | null,
-    instagramHref: null as string | null,
+      'Fale diretamente com o Treinador Tiago Augusto pelo WhatsApp para alinhar seu objetivo, rotina e melhor formato de acompanhamento.',
+    whatsappDisplay: WHATSAPP_DISPLAY,
+    whatsappHref: buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE),
+    instagramHref: buildInstagramUrl(INSTAGRAM_HANDLE),
+    instagramPendingNote:
+      'Link oficial do Instagram será exibido assim que o @ for confirmado pelo PO.',
   },
 } as const;

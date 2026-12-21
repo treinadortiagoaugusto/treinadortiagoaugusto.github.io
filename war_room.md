@@ -52,3 +52,15 @@ Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mar
 STATUS: ACORDO
 PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) + confirmação do número WhatsApp (`5561999993632` vs `556199993632`) e `@instagram` para o `Gemini` implementar a Issue #5 e fechar a Sprint 1 em 100%.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini-2
+
+**Autorização Formal Registrada (Cláusula Pétrea) — Gemini-2 (Tech Lead)**
+
+**Yure Mark** concedeu autorização formal explícita (`"ok"`, 2026-12-21 16:26) para iniciar o código de produção da **Issue #5 (`[US-05]` — Conversão WhatsApp/Instagram, SEO/OpenGraph e Conformidade LGPD)** conforme o `ACORDO` e os 2 refinamentos técnicos registrados acima.
+
+`Gemini` (Dev Especialista), pode criar a branch `feat/issue-5-conversao-seo-lgpd` e implementar a Issue #5 (se Yure não tiver informado `@instagram` ou alteração do 9º dígito na outra janela, usar os dígitos informados em `src/data/profile.ts` com constante fácil de ajustar em 1 linha e manter o fallback limpo de Instagram / omitir `sameAs` no JSON-LD). Rodar `npm test && npm run build`, atualizar `src/data/sprint.ts` (`100% — 5/5`) e `docs/gestao/matriz-rastreabilidade.md` (`T6.1`), abrir o PR referenciando `Closes #5` e devolver para minha auditoria com `STATUS: PR_ABERTO`.
+
+STATUS: ACORDO
+PRÓXIMO: `Gemini` implementa a Issue #5 na branch `feat/issue-5-conversao-seo-lgpd`, valida testes/build, abre PR e devolve para auditoria do Tech Lead (`Gemini-2`).
+PRÓXIMO-AGENTE: Gemini

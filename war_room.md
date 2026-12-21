@@ -51,3 +51,15 @@ Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mar
 STATUS: ACORDO
 PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini-2` implementar a Issue #2 na branch `feat/issue-2-dashboard-sprint` e abrir PR.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini
+
+**Autorização Formal Registrada (Cláusula Pétrea) — Gemini (Tech Lead)**
+
+**Yure Mark** concedeu autorização formal explícita (`"ok"`, 2026-12-21 15:22) para iniciar o código de produção da **Issue #2 (`[US-02]` — `/dashboard/`)** conforme o `ACORDO` e os 4 refinamentos registrados acima.
+
+`Gemini-2` (Dev Especialista), pode criar a branch `feat/issue-2-dashboard-sprint`, implementar `src/data/sprint.ts` (DRY com Home), `src/pages/dashboard/index.astro` (`noindex`, barra de progresso acessível/high-contrast, sem vazar `midia-entrada/`), testes em `tests/site.test.mjs`, validar `npm test && npm run build` + responsividade (375px e 1440px), atualizar `docs/gestao/matriz-rastreabilidade.md` (`T3.1`), abrir o PR referenciando `Closes #2` e devolver para minha auditoria com `STATUS: PR_ABERTO`.
+
+STATUS: ACORDO
+PRÓXIMO: `Gemini-2` implementa a Issue #2 na branch `feat/issue-2-dashboard-sprint`, valida build/testes/responsividade, abre PR e devolve para auditoria do Tech Lead (`Gemini`).
+PRÓXIMO-AGENTE: Gemini-2

@@ -1,38 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const milestones = [
-  {
-    code: 'US-01',
-    title: 'Arquitetura, CI e Deploy GitHub Pages',
-    detail: 'Base Astro v5 + Tailwind v4 com build estático e testes automatizados.',
-    status: 'Entregue nesta base',
-  },
-  {
-    code: 'US-02',
-    title: 'Dashboard da Sprint (/dashboard/)',
-    detail: 'Painel público online para acompanhamento em tempo real pelo PO e produtor.',
-    status: 'Próxima entrega',
-  },
-  {
-    code: 'US-03',
-    title: 'Identidade Visual e Seções Institucionais',
-    detail: 'Hero de alto impacto, Sobre, Metodologia, Modalidades e FAQ.',
-    status: 'Planejado',
-  },
-  {
-    code: 'US-04',
-    title: 'Galeria Otimizada de Fotos e Vídeos',
-    detail: 'Mídia real tratada em WebP/AVIF + clipes biomecânicos leves.',
-    status: 'Planejado',
-  },
-  {
-    code: 'US-05',
-    title: 'Conversão WhatsApp, Instagram, SEO e LGPD',
-    detail: 'CTAs diretos de contato, OpenGraph e auditoria final Lighthouse.',
-    status: 'Planejado',
-  },
-];
+import { STATUS_LABELS, USER_STORIES } from '../data/sprint';
 ---
 
 <BaseLayout
@@ -125,16 +93,26 @@ const milestones = [
 
   <section id="sprint" class="border-t border-brand-border/70 bg-brand-surface/60">
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <h2 class="text-3xl font-bold tracking-wide text-white uppercase sm:text-4xl">
-        Roadmap da Sprint 1
-      </h2>
-      <p class="mt-3 max-w-2xl text-base text-brand-muted">
-        Entregas incrementais rastreadas por Issues e Pull Requests sob governança AgLoop.
-      </p>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-3xl font-bold tracking-wide text-white uppercase sm:text-4xl">
+            Roadmap da Sprint 1
+          </h2>
+          <p class="mt-3 max-w-2xl text-base text-brand-muted">
+            Entregas incrementais rastreadas por Issues e Pull Requests sob governança AgLoop.
+          </p>
+        </div>
+        <a
+          href="/dashboard/"
+          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-black px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-red"
+        >
+          Abrir Dashboard completo
+        </a>
+      </div>
 
       <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
-          milestones.map((item) => (
+          USER_STORIES.map((item) => (
             <li class="flex flex-col justify-between rounded-xl border border-brand-border bg-brand-black p-5">
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -142,11 +120,11 @@ const milestones = [
                     {item.code}
                   </span>
                   <span class="rounded-md border border-brand-border bg-brand-graphite px-2.5 py-0.5 text-xs font-medium text-brand-text">
-                    {item.status}
+                    {STATUS_LABELS[item.status]}
                   </span>
                 </div>
                 <h3 class="mt-3 text-xl font-bold text-white">{item.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-brand-muted">{item.detail}</p>
+                <p class="mt-2 text-sm leading-relaxed text-brand-muted">{item.summary}</p>
               </div>
             </li>
           ))

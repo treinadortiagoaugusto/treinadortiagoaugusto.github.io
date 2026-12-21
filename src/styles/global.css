@@ -90,4 +90,44 @@
   :where(a:any-link, button):focus-visible {
     outline: 3px solid Highlight;
   }
+
+  .sprint-progress {
+    border: 1px solid CanvasText;
+  }
+
+  .sprint-progress::-webkit-progress-value {
+    background: Highlight;
+  }
+
+  .sprint-progress::-moz-progress-bar {
+    background: Highlight;
+  }
+}
+
+.sprint-progress {
+  --progress-bar-radius: 9999px;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.875rem;
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--progress-bar-radius);
+  background: var(--color-brand-graphite);
+  overflow: clip;
+}
+
+.sprint-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.sprint-progress::-webkit-progress-value {
+  background: var(--color-brand-red);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s ease;
+}
+
+.sprint-progress::-moz-progress-bar {
+  background: var(--color-brand-red);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s ease;
 }

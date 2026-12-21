@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 const distDir = join(process.cwd(), 'dist');
 const indexHtmlPath = join(distDir, 'index.html');
+const dashboardHtmlPath = join(distDir, 'dashboard', 'index.html');
 
 function collectFiles(dir) {
   const entries = readdirSync(dir);
@@ -64,5 +65,48 @@ describe('Build estático e integridade do site (US-01)', () => {
         }
       }
     }
+  });
+});
+
+describe('Dashboard online da Sprint (/dashboard/ — US-02)', () => {
+  it('gera dist/dashboard/index.html com canonical e meta robots noindex', () => {
+    assert.ok(existsSync(dashboardHtmlPath), 'dist/dashboard/index.html deve existir após astro build');
+    const html = readFileSync(dashboardHtmlPath, 'utf-8');
+    assert.match(
+      html,
+      /rel="canonical"[^>]+href="https:\/\/treinadortiagoaugusto\.github\.io\/dashboard\/"/i,
+      'Deve conter URL canônica /dashboard/'
+    );
+    assert.match(
+      html,
+      /<meta[^>]+name="robots"[^>]+content="noindex, nofollow"/i,
+      'Dashboard deve declarar noindex, nofollow para não concorrer com o portfólio no Google'
+    );
+  });
+
+  it('exibe barra de progresso acessível, links das Issues #1-#5 e checklist de insumos', () => {
+    const html = readFileSync(dashboardHtmlPath, 'utf-8');
+    const h1Matches = html.match(/<h1[\s>]/gi) ?? [];
+    assert.equal(h1Matches.length, 1, 'Deve existir exatamente um <h1> no dashboard');
+    assert.match(html, /<progress[^>]+id="sprint-progress"[^>]+max="100"/i, 'Deve usar <progress> nativo acessível');
+    assert.match(html, /aria-labelledby="sprint-progress-label"/i, 'Barra de progresso deve estar rotulada');
+
+    for (let issue = 1; issue <= 5; issue += 1) {
+      assert.match(
+        html,
+        new RegExp(`https://github\\.com/treinadortiagoaugusto/treinadortiagoaugusto\\.github\\.io/issues/${issue}`),
+        `Dashboard deve conter link direto para a Issue #${issue}`
+      );
+    }
+
+    assert.match(html, /Checklist de Insumos/i, 'Deve exibir seção de checklist de insumos do PO');
+    assert.match(html, /Aguardando envio/i, 'Deve listar insumos pendentes');
+    assert.match(html, /Recebidos/i, 'Deve listar insumos recebidos');
+  });
+
+  it('mantém home sem meta noindex e com link para /dashboard/', () => {
+    const homeHtml = readFileSync(indexHtmlPath, 'utf-8');
+    assert.doesNotMatch(homeHtml, /name="robots"[^>]+noindex/i, 'A página inicial não deve ter noindex');
+    assert.match(homeHtml, /href="\/dashboard\/"/i, 'A página inicial deve linkar para /dashboard/');
   });
 });

@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  PO_INPUTS,
+  SPRINT_META,
+  STATUS_LABELS,
+  USER_STORIES,
+  getSprintStats,
+  type StoryStatus,
+} from '../../data/sprint';
+
+const stats = getSprintStats();
+
+const statusStyle: Record<StoryStatus, { badge: string; symbol: string }> = {
+  concluida: {
+    badge: 'border-emerald-500/50 bg-emerald-950/60 text-emerald-200',
+    symbol: '✓',
+  },
+  em_andamento: {
+    badge: 'border-amber-500/50 bg-amber-950/60 text-amber-200',
+    symbol: '●',
+  },
+  planejada: {
+    badge: 'border-brand-border bg-brand-graphite text-brand-text',
+    symbol: '○',
+  },
+};
+
+const receivedInputs = PO_INPUTS.filter((item) => item.received);
+const pendingInputs = PO_INPUTS.filter((item) => !item.received);
+---
+
+<BaseLayout
+  title="Dashboard da Sprint 1"
+  description="Painel online de acompanhamento da Sprint 1 do projeto Treinador Tiago Augusto: progresso, User Stories, Issues e checklist de insumos."
+  canonicalPath="/dashboard/"
+  noindex={true}
+>
+  <section class="relative overflow-hidden border-b border-brand-border/70">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(225,29,35,0.18),transparent_55%)]"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-border bg-brand-surface px-3.5 py-2 text-sm font-medium text-brand-text transition-colors hover:border-brand-red hover:text-white"
+        >
+          <span aria-hidden="true">←</span>
+          Voltar para o site
+        </a>
+
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/50 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-emerald-200 uppercase">
+          <span aria-hidden="true">●</span>
+          Gate AgLoop: {SPRINT_META.gateStatus}
+        </span>
+      </div>
+
+      <h1
+        id="conteudo-principal"
+        tabindex="-1"
+        class="mt-6 text-4xl font-extrabold tracking-tight text-white uppercase sm:text-5xl"
+      >
+        Dashboard <span class="text-brand-red">Sprint 1</span>
+      </h1>
+
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-brand-muted sm:text-lg">
+        Acompanhamento em tempo real do portfólio oficial do{' '}
+        <strong class="font-semibold text-brand-text">Treinador {SPRINT_META.poName}</strong> ·
+        Produtor: <strong class="font-semibold text-brand-text">{SPRINT_META.producerName}</strong> ·
+        Atualizado em <time datetime={SPRINT_META.updatedAt}>{SPRINT_META.updatedAt}</time>.
+      </p>
+
+      <div class="mt-8 rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <label
+            id="sprint-progress-label"
+            for="sprint-progress"
+            class="font-display text-xl font-bold tracking-wide text-white uppercase"
+          >
+            Progresso Geral — {SPRINT_META.milestone}
+          </label>
+          <p class="text-sm font-semibold text-brand-text sm:text-base">
+            <span class="text-2xl font-extrabold text-brand-red">{stats.percent}%</span>
+            <span class="ml-2 text-brand-muted">
+              ({stats.completed} de {stats.total} entregas concluídas)
+            </span>
+          </p>
+        </div>
+
+        <progress
+          id="sprint-progress"
+          class="sprint-progress mt-4"
+          value={stats.percent}
+          max={100}
+          aria-labelledby="sprint-progress-label"
+        ></progress>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="rounded-xl border border-brand-border bg-brand-surface p-4">
+          <dt class="text-xs font-semibold tracking-wider text-brand-muted uppercase">Concluídas</dt>
+          <dd class="mt-2 font-display text-3xl font-extrabold text-white">
+            {stats.completed}/{stats.total}
+          </dd>
+        </div>
+        <div class="rounded-xl border border-brand-border bg-brand-surface p-4">
+          <dt class="text-xs font-semibold tracking-wider text-brand-muted uppercase">Restantes</dt>
+          <dd class="mt-2 font-display text-3xl font-extrabold text-white">{stats.remaining}</dd>
+        </div>
+        <div class="rounded-xl border border-brand-border bg-brand-surface p-4">
+          <dt class="text-xs font-semibold tracking-wider text-brand-muted uppercase">Insumos PO</dt>
+          <dd class="mt-2 font-display text-3xl font-extrabold text-white">
+            {stats.inputsReceived}/{stats.inputsTotal}
+          </dd>
+        </div>
+        <div class="rounded-xl border border-brand-border bg-brand-surface p-4">
+          <dt class="text-xs font-semibold tracking-wider text-brand-muted uppercase">Marco</dt>
+          <dd class="mt-2 font-display text-3xl font-extrabold text-brand-red">
+            {SPRINT_META.milestone}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="entregas-heading" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="entregas-heading" class="text-3xl font-bold tracking-wide text-white uppercase">
+          Entregas da Sprint 1 (US-01 a US-05)
+        </h2>
+        <p class="mt-2 text-sm text-brand-muted sm:text-base">
+          Cada entrega é rastreada por Issue dedicada, Pull Request auditado e CI verde.
+        </p>
+      </div>
+      <a
+        href={`${SPRINT_META.repoUrl}/issues`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-border bg-brand-surface px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-red"
+      >
+        Ver todas no GitHub
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <ol class="mt-8 grid gap-4 md:grid-cols-2">
+      {
+        USER_STORIES.map((story) => {
+          const style = statusStyle[story.status];
+          return (
+            <li class="flex flex-col justify-between rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-display text-base font-bold tracking-widest text-brand-red uppercase">
+                    {story.code} · Issue #{story.issueNumber}
+                  </span>
+                  <span
+                    class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold ${style.badge}`}
+                  >
+                    <span aria-hidden="true">{style.symbol}</span>
+                    {STATUS_LABELS[story.status]}
+                  </span>
+                </div>
+
+                <h3 class="mt-3 text-2xl font-bold text-white">{story.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-brand-muted">{story.summary}</p>
+
+                <ul class="mt-4 space-y-1.5 border-t border-brand-border/70 pt-4 text-xs leading-relaxed text-brand-muted sm:text-sm">
+                  {story.criteria.map((criterion) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-0.5 text-brand-red" aria-hidden="true">
+                        ▸
+                      </span>
+                      <span>{criterion}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-brand-border/70 pt-4">
+                <a
+                  href={story.issueUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-brand-border bg-brand-black px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-brand-red sm:text-sm"
+                >
+                  Abrir Issue #{story.issueNumber}
+                  <span aria-hidden="true">↗</span>
+                </a>
+                {story.prUrl && story.prNumber && (
+                  <a
+                    href={story.prUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition-colors hover:border-emerald-400 sm:text-sm"
+                  >
+                    PR #{story.prNumber} mergeado
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <section
+    aria-labelledby="insumos-heading"
+    class="border-t border-brand-border/70 bg-brand-surface/50"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <h2 id="insumos-heading" class="text-3xl font-bold tracking-wide text-white uppercase">
+        Checklist de Insumos do PO e Produtor
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-brand-muted sm:text-base">
+        Materiais já recebidos para a Sprint 1 e pendências necessárias para concluir US-03, US-04 e
+        US-05.
+      </p>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-brand-border bg-brand-black p-5 sm:p-6">
+          <h3 class="flex items-center gap-2 text-xl font-bold text-white uppercase">
+            <span class="text-amber-300" aria-hidden="true">●</span>
+            Aguardando envio ({pendingInputs.length})
+          </h3>
+          <ul class="mt-4 space-y-4">
+            {
+              pendingInputs.map((item) => (
+                <li class="rounded-xl border border-amber-500/30 bg-brand-surface p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-white">{item.label}</span>
+                    <span class="rounded border border-brand-border bg-brand-graphite px-2 py-0.5 text-xs font-medium text-brand-muted">
+                      {item.targetStories}
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-brand-muted sm:text-sm">
+                    {item.detail}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-brand-border bg-brand-black p-5 sm:p-6">
+          <h3 class="flex items-center gap-2 text-xl font-bold text-white uppercase">
+            <span class="text-emerald-300" aria-hidden="true">✓</span>
+            Recebidos ({receivedInputs.length})
+          </h3>
+          <ul class="mt-4 space-y-4">
+            {
+              receivedInputs.map((item) => (
+                <li class="rounded-xl border border-emerald-500/30 bg-brand-surface p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-white">{item.label}</span>
+                    <span class="rounded border border-brand-border bg-brand-graphite px-2 py-0.5 text-xs font-medium text-brand-muted">
+                      {item.targetStories}
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-brand-muted sm:text-sm">
+                    {item.detail}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

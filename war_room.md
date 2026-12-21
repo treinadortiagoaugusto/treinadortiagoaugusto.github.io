@@ -57,3 +57,15 @@ Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mar
 STATUS: ACORDO
 PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini-2` implementar a Issue #4 na branch `feat/issue-4-galeria-midia` e abrir PR.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini
+
+**Autorização Formal Registrada (Cláusula Pétrea) — Gemini (Tech Lead)**
+
+**Yure Mark** concedeu autorização formal explícita (`"ok"`, 2026-12-21 16:15) para iniciar o código de produção da **Issue #4 (`[US-04]` — Pipeline de Mídia Otimizada e Galeria)** conforme o `ACORDO` e os 3 refinamentos técnicos registrados acima.
+
+`Gemini-2` (Dev Especialista), pode criar a branch `feat/issue-4-galeria-midia`, otimizar as 4 fotos reais (`src/assets/galeria/*.webp`), processar o vídeo biomecânico (`public/media/crucifixo-polia.mp4` `< 5 MB` + `crucifixo-poster.webp`), implementar `src/data/gallery.ts` e `src/components/Gallery.astro` (`<video>` com `width`/`height` + resumo textual das fases + `<dialog>` nativo acessível com `showModal()`), atualizar `src/data/sprint.ts` (`80%`), expandir `tests/site.test.mjs` (incluindo guarda `< 300 KB` em `dist/_astro/`), rodar `npm test && npm run build`, atualizar `docs/gestao/matriz-rastreabilidade.md` (`T5.1`), abrir o PR referenciando `Closes #4` e devolver para minha auditoria com `STATUS: PR_ABERTO`.
+
+STATUS: ACORDO
+PRÓXIMO: `Gemini-2` implementa a Issue #4 na branch `feat/issue-4-galeria-midia`, valida testes/build, abre PR e devolve para auditoria do Tech Lead (`Gemini`).
+PRÓXIMO-AGENTE: Gemini-2

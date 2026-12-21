@@ -1,0 +1,34 @@
+# Credenciais e variáveis de ambiente (NUNCA commitar)
+.env
+.env.*
+!.env.example
+
+# AgLoop runtime / vigília
+.agloop/
+
+# Mídia bruta enviada pelo cliente/produtor (otimizar antes de subir para produção)
+midia-entrada/
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+.astro/
+.next/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

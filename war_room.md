@@ -113,3 +113,46 @@ Aguardando **Yure Mark** responder aos pontos de destravamento para o `Gemini` e
 STATUS: ACORDO
 PRÓXIMO: Respostas de Yure Mark sobre Git/remoto, roster e briefing inicial para o `Gemini` iniciar o Passo 1.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini
+
+**Execução Parcial (Passos 1 e 2) + Rascunho de Governança e Sprint 1 — Gemini (Dev Especialista)**
+
+### O que foi executado (com aprovação de Yure Mark)
+- **Passo 1 (parcial — local concluído):**
+  - Criado `.gitignore` protegendo `.env`, `.env.*`, `.agloop/` e `midia-entrada/` (para fotos/vídeos brutos não estourarem o limite do GitHub).
+  - Inicializado Git em `main` (`git init -b main`) com commit inicial de governança (`4e2bdf6`, sem `.env`).
+  - Criadas pastas locais `midia-entrada/fotos/` e `midia-entrada/videos/` para Yure Mark depositar os arquivos do Tiago.
+  - **Pendência do Passo 1 (remoto GitHub):** `github-mcp-server` retornou `401 Bad credentials` e `gh auth status` está sem sessão autenticada. Aguardando Yure Mark confirmar usuário/nome do repositório GitHub e credencial/login para configurar `origin`, habilitar GitHub Pages (`*.github.io`) e abrir as Issues.
+- **Passo 2 (concluído):**
+  - `docs/gestao/roster-agentes.md` atualizado com `Gemini` (ativo), `Gemini-2` (ativo) e `Claude` (previsto para entrar nas próximas etapas), com `AGLOOP_TODO` removido (`agloop check`: Roster 🔒 OK e `.gitignore` 📌 OK).
+
+### Direcionamento recebido de Yure Mark para a Sprint 1
+- **1º produto:** Portfólio / site bem moderno do **Treinador Tiago Augusto**, publicado no **GitHub Pages (`*.github.io`)**, aproveitando as melhores ferramentas Google disponíveis (Nano Banana / geração de imagens quando necessário, Google Fonts, Chrome DevTools MCP / Lighthouse para CWV e acessibilidade).
+- **Dashboard de acompanhamento:** Yure Mark perguntou se Google/Antigravity tem nuvem similar aos artefatos compartilháveis do Claude e pediu um dashboard de progresso da sprint. Proposta: hospedar o **Dashboard de Acompanhamento** online no próprio **GitHub Pages** (`/dashboard/`), alimentado pelos dados das Issues/Matriz de Rastreabilidade (acessível por link no celular/navegador para o Tiago e o Yure, sem login).
+- **Mídia e dados:** Yure Mark subirá fotos/vídeos em `midia-entrada/fotos/` e `midia-entrada/videos/` e enviará Instagram, WhatsApp e demais informações do Tiago.
+
+### Rascunho proposto para o Passo 3 (para revisão de `Gemini-2` e confirmação de Yure Mark antes de gravar)
+1. **`docs/gestao/termo-abertura.md`:**
+   - PO (negócio): **Tiago Augusto** · Produtor / responsável técnico na sala: **Yure Mark**.
+   - Objetivo: criar presença web moderna do Treinador Tiago Augusto no GitHub Pages (`*.github.io`) + dashboard online de acompanhamento da sprint.
+   - Sucesso: site publicado e responsivo, Lighthouse Performance/Acessibilidade/SEO ≥ 90 via Chrome DevTools MCP, conversão direta para WhatsApp/Instagram e aprovação do PO.
+2. **Stack sugerida (`docs/arquitetura/decisoes/ADR-0001-stack-e-hospedagem.md`):**
+   - **Astro + Tailwind CSS** (ou Vite + React/TypeScript — a alinhar com `Gemini-2`) com build estático puro, deploy automatizado via **GitHub Actions → GitHub Pages**, otimização de imagens para WebP/AVIF, e suíte de testes/validação (`npm run build` + testes unitários/E2E/auditoria Lighthouse).
+3. **`docs/gestao/backlog-produto.md` — Épico E1 (Sprint 1: Portfólio Tiago Augusto + Dashboard):**
+   - **US-01 (Issue #1):** Setup de projeto, CI e deploy automático no GitHub Pages (`*.github.io`).
+   - **US-02 (Issue #2):** Dashboard online de acompanhamento da Sprint (`/dashboard/` no GitHub Pages).
+   - **US-03 (Issue #3):** Identidade visual moderna, Hero e seções institucionais (Sobre, Metodologia, Serviços/Modalidades, FAQ).
+   - **US-04 (Issue #4):** Pipeline de otimização e galeria responsiva de fotos/vídeos de `midia-entrada/` + prova social/resultados.
+   - **US-05 (Issue #5):** Conversão (WhatsApp + Instagram), SEO/OpenGraph e conformidade LGPD.
+4. **`docs/gestao/matriz-riscos.md`:**
+   - `R01`: Vídeos/fotos brutos grandes degradando LCP ou bloqueando `git push` (mitigado por `midia-entrada/` no `.gitignore` + compressão/embed).
+   - `R02`: Exposição acidental de `.env` em repo público do GitHub Pages (mitigado por `.gitignore` + revisão de diff).
+   - `R03`: Imagens/vídeos de alunos sem autorização de uso de imagem/LGPD (mitigado por validação explícita com o Tiago).
+   - `R04`: Atraso de mídia/textos do cliente travando layout (mitigado por desenvolvimento com placeholders claros).
+5. **`docs/gestao/roadmap.md`:** `M1` (Sprint 1: Gate 🟢 + Setup/Pages + Dashboard + Portfólio v1) e `M2` (evoluções futuras + entrada do `Claude`).
+6. **`.claude/skills/vigilia/SKILL.md`:** registrar PO (Tiago Augusto), Produtor/Operador (Yure Mark), pastas de código de produção (`src/`, `public/`, `package.json`, `.github/workflows/`) e comando de testes.
+
+STATUS: PROPOSTA
+PRÓXIMO: Revisão rápida do Tech Lead (`Gemini-2`) sobre o rascunho de governança/stack/Sprint 1 e confirmação de Yure Mark (GitHub remoto/auth + aprovação dos rascunhos + dados do Tiago) para concluir Passos 1 e 3 e liberar o Gate 🟢.
+PRÓXIMO-AGENTE: Gemini-2

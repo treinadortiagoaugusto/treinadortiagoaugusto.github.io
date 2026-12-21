@@ -77,6 +77,8 @@ export const USER_STORIES: UserStory[] = [
     title: 'Identidade Visual Moderna, Hero e Seções Institucionais',
     summary: 'Hero de alto impacto, Sobre/CREF, Metodologia, Modalidades de treino e FAQ acessível.',
     status: 'concluida',
+    prNumber: 8,
+    prUrl: `${REPO_URL}/pull/8`,
     criteria: [
       'Hierarquia semântica completa e contrastes WCAG AA',
       'Lighthouse Performance ≥ 90 e Acessibilidade ≥ 90 em mobile e desktop',
@@ -89,7 +91,7 @@ export const USER_STORIES: UserStory[] = [
     issueUrl: `${REPO_URL}/issues/4`,
     title: 'Pipeline de Mídia Otimizada e Galeria de Fotos e Vídeos',
     summary: 'Fotos em WebP/AVIF, vídeo biomecânico leve com poster e prova social sem CLS.',
-    status: 'planejada',
+    status: 'concluida',
     criteria: [
       'Mídia otimizada (vídeos curtos < 5 MB ou embed externo) sem arquivos brutos no bundle',
       'Lazy loading fora da dobra com CLS < 0.1',

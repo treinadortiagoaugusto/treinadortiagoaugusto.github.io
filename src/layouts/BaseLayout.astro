@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoTa from '../assets/logo-ta.webp';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -8,6 +9,8 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
+  showFloatingCta?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -15,9 +18,13 @@ const {
   description = 'Treinador Tiago Augusto — Personal Trainer. Treinamento personalizado, biomecânica aplicada e acompanhamento de alta performance.',
   canonicalPath = '/',
   noindex = false,
+  showFloatingCta = true,
+  jsonLd,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://treinadortiagoaugusto.github.io').toString();
+const siteBase = Astro.site ?? new URL('https://treinadortiagoaugusto.github.io');
+const canonicalUrl = new URL(canonicalPath, siteBase).toString();
+const ogImageUrl = new URL('/og-image.jpg', siteBase).toString();
 const fullTitle = title.includes('Tiago Augusto')
   ? title
   : `${title} | Treinador Tiago Augusto`;
@@ -44,10 +51,22 @@ const navLinks = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Treinador Tiago Augusto" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Identidade oficial TA Personal Trainer — Treinador Tiago Augusto" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -156,12 +175,24 @@ const navLinks = [
       <slot />
     </main>
 
-    <footer class="border-t border-brand-border/80 bg-brand-surface">
+    <footer
+      class:list={[
+        'border-t border-brand-border/80 bg-brand-surface',
+        showFloatingCta ? 'pb-20 sm:pb-8' : '',
+      ]}
+    >
       <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-brand-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           <strong class="font-semibold text-brand-text">Treinador Tiago Augusto</strong> · Personal Trainer
         </p>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            href="/privacidade/"
+            class="inline-flex min-h-11 items-center font-medium text-brand-text underline decoration-brand-border underline-offset-4 transition-colors hover:text-white hover:decoration-brand-red"
+          >
+            Privacidade e LGPD
+          </a>
+          <span aria-hidden="true">·</span>
           <a
             href="/dashboard/"
             class="inline-flex min-h-11 items-center font-medium text-brand-text underline decoration-brand-border underline-offset-4 transition-colors hover:text-white hover:decoration-brand-red"
@@ -169,9 +200,11 @@ const navLinks = [
             Dashboard da Sprint
           </a>
           <span aria-hidden="true">·</span>
-          <span>Publicado via GitHub Pages · Astro + Tailwind CSS</span>
+          <span>Publicado via GitHub Pages</span>
         </div>
       </div>
     </footer>
+
+    {showFloatingCta && <WhatsAppFloat />}
   </body>
 </html>

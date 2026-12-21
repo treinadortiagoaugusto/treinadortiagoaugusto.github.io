@@ -7,12 +7,39 @@ import Services from '../components/Services.astro';
 import Gallery from '../components/Gallery.astro';
 import Faq from '../components/Faq.astro';
 import ContactBanner from '../components/ContactBanner.astro';
+import { TRAINER_PROFILE } from '../data/profile';
+
+const personJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: TRAINER_PROFILE.shortName,
+  alternateName: TRAINER_PROFILE.brandName,
+  jobTitle: TRAINER_PROFILE.roleTitle,
+  description:
+    'Personal Trainer especializado em treinamento personalizado, biomecânica aplicada, hipertrofia, força e consultoria online.',
+  url: 'https://treinadortiagoaugusto.github.io/',
+  image: 'https://treinadortiagoaugusto.github.io/og-image.jpg',
+  telephone: TRAINER_PROFILE.contact.whatsappDisplay,
+  knowsAbout: [
+    'Personal Training',
+    'Biomecânica Aplicada',
+    'Hipertrofia',
+    'Periodização de Treinamento',
+    'Consultoria Online',
+  ],
+};
+
+if (TRAINER_PROFILE.contact.instagramHref) {
+  personJsonLd.sameAs = [TRAINER_PROFILE.contact.instagramHref];
+}
 ---
 
 <BaseLayout
   title="Treinador Tiago Augusto | Personal Trainer"
   description="Portfólio oficial do Treinador Tiago Augusto — Personal Trainer. Treinamento personalizado, biomecânica aplicada, consultoria online e acompanhamento presencial."
   canonicalPath="/"
+  showFloatingCta={true}
+  jsonLd={personJsonLd}
 >
   <Hero />
   <About />

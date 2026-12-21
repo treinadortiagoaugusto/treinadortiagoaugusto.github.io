@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TRAINER_PROFILE } from '../../data/profile';
+---
+
+<BaseLayout
+  title="Aviso de Privacidade e LGPD"
+  description="Transparência sobre privacidade, ausência de cookies de rastreamento, redirecionamento ao WhatsApp e uso de imagem no site do Treinador Tiago Augusto (LGPD)."
+  canonicalPath="/privacidade/"
+  showFloatingCta={false}
+>
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-border bg-brand-surface px-3.5 py-2 text-sm font-medium text-brand-text transition-colors hover:border-brand-red hover:text-white"
+    >
+      <span aria-hidden="true">←</span>
+      Voltar para o portfólio
+    </a>
+
+    <p class="mt-8 text-xs font-bold tracking-widest text-brand-red uppercase">
+      Transparência · Lei nº 13.709/2018 (LGPD)
+    </p>
+    <h1
+      id="conteudo-principal"
+      tabindex="-1"
+      class="mt-2 text-4xl font-extrabold tracking-wide text-white uppercase sm:text-5xl"
+    >
+      Aviso de Privacidade e LGPD
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-brand-muted">
+      Este aviso esclarece como o portfólio oficial do{' '}
+      <strong class="font-semibold text-brand-text">{TRAINER_PROFILE.brandName}</strong> trata a
+      privacidade de visitantes e o direito de imagem em conformidade com a Lei Geral de Proteção
+      de Dados (LGPD).
+    </p>
+
+    <div class="mt-10 space-y-8">
+      <article class="rounded-2xl border border-brand-border bg-brand-surface p-6">
+        <h2 class="text-2xl font-bold text-white uppercase">
+          1. Sem coleta direta de dados ou cookies de rastreamento
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          Este site é um portfólio estático hospedado no GitHub Pages. Não exibimos formulários de
+          captação no navegador, não armazenamos dados pessoais em banco de dados próprio e não
+          utilizamos cookies de publicidade ou rastreamento comportamental.
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-brand-border bg-brand-surface p-6">
+        <h2 class="text-2xl font-bold text-white uppercase">
+          2. Contato voluntário via WhatsApp e redes sociais
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          Ao clicar nos botões de WhatsApp (ou redes sociais quando habilitadas), você é
+          redirecionado voluntariamente para plataformas de terceiros (Meta / WhatsApp), cujo
+          tratamento de dados segue as políticas de privacidade próprias de cada plataforma. Os
+          dados que você optar por enviar em conversa são utilizados exclusivamente para
+          atendimento e avaliação do serviço de treinamento.
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-brand-border bg-brand-surface p-6">
+        <h2 class="text-2xl font-bold text-white uppercase">
+          3. Direito de imagem, depoimentos e consentimento expresso
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          As imagens e vídeos atualmente publicados pertencem ao próprio Treinador Tiago Augusto.
+          Qualquer futura foto, vídeo ou depoimento envolvendo alunos ou terceiros só será
+          publicado mediante autorização expressa e revogável a qualquer momento pelo titular.
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-brand-border bg-brand-surface p-6">
+        <h2 class="text-2xl font-bold text-white uppercase">
+          4. Canal do titular para dúvidas ou solicitações
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
+          Para exercer direitos previstos na LGPD ou solicitar atualização/remoção de conteúdo,
+          entre em contato diretamente pelo canal oficial de WhatsApp:{' '}
+          <a
+            href={TRAINER_PROFILE.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-white underline decoration-brand-red underline-offset-4 hover:text-brand-red"
+          >
+            {TRAINER_PROFILE.contact.whatsappDisplay}
+          </a>
+          .
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

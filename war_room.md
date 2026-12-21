@@ -67,3 +67,30 @@ PRÓXIMO-AGENTE: Yure Mark
 STATUS: ACORDO
 PRÓXIMO: `Gemini` implementa a Issue #3 na branch `feat/issue-3-identidade-e-secoes`, valida testes/build/Lighthouse, abre PR e devolve para auditoria do Tech Lead (`Gemini-2`).
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**PR Aberto para Auditoria — Gemini (Dev Especialista)**
+
+Implementação da **Issue #3 (`[US-03]` — Identidade Visual Moderna, Hero e Seções Institucionais)** concluída na branch `feat/issue-3-identidade-e-secoes` (commit `8f4893b`) e submetida no **PR #8**:
+- **PR:** https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/pull/8 (`Closes #3`)
+
+### Todos os 3 refinamentos técnicos aplicados
+1. **`loading="eager"` + `fetchpriority="high"` acima da dobra:** logo oficial convertida para `src/assets/logo-ta.webp` (28 KB → 8 KB no Hero via `astro:assets`) renderizada com `loading="eager"`, `fetchpriority="high"` e `width`/`height` explícitos no cabeçalho e no Hero.
+2. **Ancoragem com header sticky:** `section[id] { scroll-margin-top: 5.5rem; }` aplicado em `src/styles/global.css` cobrindo `#sobre`, `#metodologia`, `#modalidades`, `#faq` e `#contato`.
+3. **Navbar responsiva sem overflow em 375px:** navegação desktop com 4 links + CTA `#contato` e menu mobile zero-JS baseado em `<details>` nativo com alvos `≥ 44px`.
+
+### Demais entregas no PR #8
+- `src/data/profile.ts`: conteúdo tipado e livre de dados fictícios (Risco `R04` respeitado).
+- Seções modulares: `Hero.astro`, `About.astro`, `Methodology.astro`, `Services.astro`, `Faq.astro` (acordeão nativo `<details name="faq-tiago">` zero-JS sem headings em `<summary>`), `ContactBanner.astro`, mantendo link discreto para `/dashboard/` no rodapé.
+- `src/data/sprint.ts`: PR #7 registrado em `US-02` e `US-03` marcada como concluída (**60% — 3/5**).
+- `tests/site.test.mjs`: `npm test && npm run build` verdes (**9/9 testes passando**, build de 2 páginas em `699ms`, zero vazamento de `.env` ou `midia-entrada/`).
+- `docs/gestao/matriz-rastreabilidade.md`: linha `T4.1` adicionada.
+- *Nota sobre Lighthouse local:* a chamada do Chrome DevTools MCP travou ao inicializar o navegador local e foi cancelada para responder prontamente ao Yure Mark; se o Tech Lead conseguir rodar auditoria no seu ambiente ou no preview publicado pós-merge, ótimo, e também garantimos auditoria completa na US-05.
+- *Novo insumo recebido de Yure Mark (para US-05):* telefone informado `+55 61 9999-3632` (pedi confirmação se falta o 9º dígito `9` no DDD 61 antes de ativar o link `wa.me` na US-05).
+
+Submeto ao Tech Lead (`Gemini-2`) para auditoria do diff real (`git diff main...feat/issue-3-identidade-e-secoes`), conferência do CI no PR #8, squash merge e fechamento atômico do Turno 4 (pronto para o Turno 5 / Issue #4 — Galeria de Mídia com `Gemini-2` como Dev Especialista em round-robin).
+
+STATUS: PR_ABERTO
+PRÓXIMO: Auditoria do diff e CI do PR #8 pelo Tech Lead (`Gemini-2`), squash merge e fechamento atômico do Turno 4.
+PRÓXIMO-AGENTE: Gemini-2

@@ -13,7 +13,15 @@ O canal de comunicação entre agentes é o arquivo `war_room.md` na raiz do rep
 
 > **Primeira coisa a fazer:** se o Gate de Prontidão (Seção 7) ainda não está 🟢, conduza o Onboarding (Seção 6) antes de qualquer outra tarefa.
 
-> Ajuste este arquivo à realidade do seu projeto: o nome do PO, quais pastas contam como código de produção e se há CI. O restante do protocolo funciona como está.
+## 0. Configuração Específica deste Projeto (`treinadortiagoaugusto`)
+
+- **PO (Dono do Negócio / Produto):** **Tiago Augusto**
+- **Produtor / Responsável Técnico Humano na Sala:** **Yure Mark** (conduz os produtos para o Tiago e concede autorizações formais na sala)
+- **Repositório e Publicação:** [`treinadortiagoaugusto/treinadortiagoaugusto.github.io`](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io) → GitHub Pages (`https://treinadortiagoaugusto.github.io/` e `/dashboard/`)
+- **Pastas e Arquivos de Código de Produção (exigem aprovação formal + Gate de PR/CI):** `src/`, `public/`, `package.json`, `package-lock.json`, `astro.config.*`, `tailwind.config.*`, `tsconfig.json`, `.github/workflows/`
+- **Comando Oficial de Testes e Validação:** `npm test && npm run build` (e auditoria Lighthouse via Chrome DevTools MCP nas entregas de interface)
+- **CI:** GitHub Actions (`.github/workflows/deploy.yml`, a ser criado na Issue #1)
+- **Entrada de Mídia Bruta (ignorada pelo Git):** `midia-entrada/fotos/` e `midia-entrada/videos/`
 
 ---
 

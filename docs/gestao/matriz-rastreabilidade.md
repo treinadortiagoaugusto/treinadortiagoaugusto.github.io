@@ -18,3 +18,4 @@ Artefato único de rastreabilidade do projeto, registrando entregas, issues, tur
 
 | Épico | Issue | Turno / Tarefa | PR | Arquivos tocados | Testes | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Governança / Onboarding | [#1](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/1)–[#5](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/5) | Turno `1`<br>`T1.1` | Commits diretos (governança) | `.gitignore`, `.claude/skills/vigilia/SKILL.md`, `docs/gestao/termo-abertura.md`, `docs/gestao/backlog-produto.md`, `docs/gestao/matriz-riscos.md`, `docs/gestao/roadmap.md`, `docs/gestao/roster-agentes.md`, `docs/gestao/matriz-rastreabilidade.md`, `docs/arquitetura/decisoes/ADR-0001-stack-e-hospedagem.md` | `agloop check` 🟢 | 🔄 Em revisão (Tech Lead) |

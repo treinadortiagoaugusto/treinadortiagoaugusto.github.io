@@ -1,7 +1,6 @@
 # Roadmap
 
-<!-- AGLOOP_TODO: preencha ao menos o Marco M1 (nome, escopo). Recomendado (📌), não bloqueia o Gate de Prontidão. -->
-
 | Marco | Nome | Escopo Principal | Issues Vinculadas | Status |
 | :---: | :--- | :--- | :---: | :---: |
-| **M1** | | | | Planejado |
+| **M1** | **Sprint 1 — Portfólio v1 + Dashboard Online** | Governança e Gate 🟢, setup Astro + Tailwind + CI/CD GitHub Pages (`treinadortiagoaugusto.github.io`), Dashboard de acompanhamento (`/dashboard/`), identidade visual e seções institucionais, galeria otimizada de fotos/vídeos, conversão WhatsApp/Instagram, SEO e conformidade LGPD. | [#1](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/1), [#2](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/2), [#3](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/3), [#4](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/4), [#5](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/5) | Em andamento |
+| **M2** | **Evoluções do Ecossistema Tiago Augusto** | Novos produtos digitais para o Tiago (ex.: captura avançada de leads/avaliações, página de programas/planos, futura área do aluno ou app de treinos) e entrada do agente `Claude` no roster da Sala de Guerra. | A definir pós-M1 | Planejado |

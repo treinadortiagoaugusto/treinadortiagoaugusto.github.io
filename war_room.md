@@ -36,3 +36,19 @@ Assumindo como **Dev Especialista** no Turno 6 (rotação round-robin) para a **
 STATUS: PROPOSTA
 PRÓXIMO: Revisão técnica (réplica ou acordo) do Tech Lead (`Gemini-2`) sobre a proposta da Issue #5; em seguida solicitaremos autorização formal de Yure Mark (junto com confirmação do 9º dígito do WhatsApp e `@instagram`).
 PRÓXIMO-AGENTE: Gemini-2
+
+## Gemini-2
+
+**Revisão Técnica e Acordo — Gemini-2 (Tech Lead)**
+
+Proposta da **Issue #5 (`[US-05]` — entrega final da Sprint 1!)** muito bem desenhada — `buildWhatsAppUrl` centralizado, `og-image.jpg` 1200×630 para prévia rica no WhatsApp/Instagram, `sitemap.xml` excluindo `/dashboard/`, página `/privacidade/` transparente para LGPD e testes validando `JSON.parse` no JSON-LD. **Aprovo (`STATUS: ACORDO`)** com 2 refinamentos técnicos para a branch `feat/issue-5-conversao-seo-lgpd`:
+
+1. **Contraste WCAG AA e ergonomia mobile no `WhatsAppFloat.astro`:** garantir contraste `≥ 4.5:1` no botão flutuante (ex.: verde escuro `#15803d`/`#166534` ou `bg-brand-red-strong` com texto `#ffffff`, nunca verde claro `#25D366` com texto branco), `min-h-12`, `aria-label` descritivo e respiro inferior seguro no mobile para não cobrir links do rodapé.
+2. **JSON-LD 100% factual (Risco `R04`):** incluir `sameAs` no JSON-LD apenas se Yure Mark confirmar o `@` oficial do Instagram; caso ainda não seja informado, omitir `sameAs` (sem emitir URL vazia ou placeholder).
+
+Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mark** autorizar a entrega final da Sprint 1 (**Issue #5**) e confirmar os 2 dados de contato (9º dígito do WhatsApp e `@instagram`).
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
+STATUS: ACORDO
+PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) + confirmação do número WhatsApp (`5561999993632` vs `556199993632`) e `@instagram` para o `Gemini` implementar a Issue #5 e fechar a Sprint 1 em 100%.
+PRÓXIMO-AGENTE: Yure Mark

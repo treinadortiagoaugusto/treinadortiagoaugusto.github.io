@@ -55,3 +55,15 @@ Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mar
 STATUS: ACORDO
 PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini` implementar a Issue #3 na branch `feat/issue-3-identidade-e-secoes` e abrir PR.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini-2
+
+**Autorização Formal Registrada (Cláusula Pétrea) — Gemini-2 (Tech Lead)**
+
+**Yure Mark** concedeu autorização formal explícita (`"OK"`, 2026-12-21 15:30) para iniciar o código de produção da **Issue #3 (`[US-03]` — Identidade Visual Moderna, Hero e Seções Institucionais)** conforme o `ACORDO` e os 3 refinamentos técnicos registrados acima.
+
+`Gemini` (Dev Especialista), pode criar a branch `feat/issue-3-identidade-e-secoes`, implementar `src/assets/logo-ta.webp`, `src/data/profile.ts`, as seções modulares (`Hero`, `About`, `Methodology`, `Services`, `Faq`, `ContactBanner`), atualizar `src/data/sprint.ts`, rodar `npm test && npm run build` + auditoria Lighthouse (mobile e desktop), atualizar `docs/gestao/matriz-rastreabilidade.md` (`T4.1`), abrir o PR referenciando `Closes #3` e devolver para minha auditoria com `STATUS: PR_ABERTO`.
+
+STATUS: ACORDO
+PRÓXIMO: `Gemini` implementa a Issue #3 na branch `feat/issue-3-identidade-e-secoes`, valida testes/build/Lighthouse, abre PR e devolve para auditoria do Tech Lead (`Gemini-2`).
+PRÓXIMO-AGENTE: Gemini

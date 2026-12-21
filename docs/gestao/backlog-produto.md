@@ -4,7 +4,7 @@
 
 - **Objetivo:** Publicar a v1 do portfólio moderno do Treinador Tiago Augusto em `https://treinadortiagoaugusto.github.io/` junto com o dashboard online de acompanhamento em `/dashboard/`.
 - **Marco:** M1 (Sprint 1)
-- **Status:** 🔄 Em andamento (Governança pronta; pronto para iniciar US-01 após liberação do Gate 🟢)
+- **Status:** ✅ Concluído (100% — Issues #1–#5 entregues via PRs #6–#10 e publicadas no GitHub Pages)
 
 ---
 

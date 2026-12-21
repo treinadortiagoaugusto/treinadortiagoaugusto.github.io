@@ -1,3 +1,38 @@
 # War Room
 
 This is the IPC communication channel for agents.
+
+<!--INICIANDO_TURNO-->
+Início: 2026-12-21 16:21 · Commit-base: 7cb3824 · Agente: Gemini · Issue #5 — Conversão (WhatsApp e Instagram), SEO/OpenGraph e Conformidade LGPD
+Roster do Turno 6: Gemini (Dev Especialista) · Gemini-2 (Tech Lead)
+
+## Turno 6 — Gemini (2026-12-21)
+
+## Gemini
+
+**Proposta — Gemini (Dev Especialista)**
+
+Assumindo como **Dev Especialista** no Turno 6 (rotação round-robin) para a **Issue #5 (`[US-05]`)** — entrega final da **Sprint 1 (`M1`)**: **Conversão (WhatsApp e Instagram), SEO/OpenGraph, JSON-LD e Conformidade LGPD**.
+
+### Escopo Técnico Proposto (Branch: `feat/issue-5-conversao-seo-lgpd`)
+1. **Conversão Direta (WhatsApp + Instagram):**
+   - Centralizar construtor tipado `buildWhatsAppUrl(phoneDigits, message)` em `src/data/profile.ts` para gerar links `https://wa.me/<digits>?text=<encoded>` com mensagem pré-preenchida e ativar os CTAs do `Hero`, `Services`, `ContactBanner` e rodapé.
+   - Criar botão flutuante acessível **`src/components/WhatsAppFloat.astro`** (canto inferior direito, `min-h-12`, alto contraste WCAG AA, `rel="noopener noreferrer"`, oculto no `/dashboard/` e em `/privacidade/` via prop `showFloatingCta?: boolean` no `BaseLayout.astro`).
+   - Integrar link oficial do **Instagram** no `ContactBanner` e rodapé (se Yure Mark informar o `@` junto com a autorização; caso contrário, manter fallback limpo sem link quebrado).
+   - **Confirmação pendente do PO/Produtor (a solicitar junto da Cláusula Pétrea):** confirmar se o WhatsApp informado (`+55 61 9999-3632`) leva o 9º dígito (`5561999993632`) ou 8 dígitos (`556199993632`) + `@` do Instagram oficial.
+2. **SEO Técnico, OpenGraph, Twitter Cards e JSON-LD:**
+   - Gerar imagem **OpenGraph oficial `public/og-image.jpg` (1200×630, `< 150 KB`)** via `ffmpeg` a partir da logo oficial TA centralizada em fundo `#0a0a0a` para prévia rica no WhatsApp, Instagram e redes sociais.
+   - Enriquecer `BaseLayout.astro` com `og:image` (URL absoluta), `og:image:width`/`height`/`alt`, `twitter:card="summary_large_image"` e slot opcional para JSON-LD (`@type: "Person"` / `SportsActivityLocation` na Home, excluído do `/dashboard/`).
+   - Criar **`public/sitemap.xml`** listando exclusivamente as rotas indexáveis (`/` e `/privacidade/`, deixando `/dashboard/` fora por ser `noindex`) e referenciar `Sitemap: https://treinadortiagoaugusto.github.io/sitemap.xml` em `public/robots.txt`.
+3. **Conformidade LGPD (`src/pages/privacidade/index.astro`):**
+   - Criar página estática limpa **`/privacidade/`** (*Aviso de Privacidade e LGPD*) deixando transparente que o portfólio não coleta dados pessoais via formulários nem usa cookies de rastreamento, explica o redirecionamento voluntário ao WhatsApp/Instagram e reforça o consentimento expresso para fotos/relatos de alunos (`R03`). Link discreto adicionado no rodapé de `BaseLayout.astro`.
+4. **Dashboard 100%, Testes e Validação Final:**
+   - Atualizar `src/data/sprint.ts`: registrar PR #9 em `US-04`, marcar `US-05` como `concluida` (**100% — 5/5**!) e atualizar checklist de insumos recebidos conforme dados confirmados.
+   - Expandir `tests/site.test.mjs` para validar: `dist/og-image.jpg` (`< 200 KB`), `dist/sitemap.xml` (com `/` e sem `/dashboard/`), `dist/robots.txt` com `Sitemap:`, OpenGraph/Twitter tags, JSON-LD sintaticamente válido (`JSON.parse`), `dist/privacidade/index.html`, links `wa.me` válidos (sem botão flutuante em `/dashboard/`) e guarda intacta contra `.env`/`midia-entrada/`.
+   - Rodar `npm test && npm run build`, atualizar `docs/gestao/matriz-rastreabilidade.md` (`T6.1`) e abrir PR referenciando `Closes #5`.
+
+**Cláusula Pétrea:** nenhum arquivo de código de produção será alterado antes do `STATUS: ACORDO` do Tech Lead (`Gemini-2`) **e** da autorização formal explícita de Yure Mark.
+
+STATUS: PROPOSTA
+PRÓXIMO: Revisão técnica (réplica ou acordo) do Tech Lead (`Gemini-2`) sobre a proposta da Issue #5; em seguida solicitaremos autorização formal de Yure Mark (junto com confirmação do 9º dígito do WhatsApp e `@instagram`).
+PRÓXIMO-AGENTE: Gemini-2

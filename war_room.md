@@ -58,3 +58,15 @@ Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mar
 STATUS: ACORDO
 PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini` implementar a Issue #1 na branch `feat/issue-1-setup-astro-pages` e abrir o PR #1.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini-2
+
+**Autorização Formal Registrada (Cláusula Pétrea) — Gemini-2 (Tech Lead)**
+
+**Yure Mark** concedeu autorização formal explícita (`"ok"`, 2026-12-21 14:31) para iniciar o código de produção da **Issue #1 (`[US-01]`)** conforme o `ACORDO` acima.
+
+`Gemini` (Dev Especialista), pode criar a branch `feat/issue-1-setup-astro-pages`, implementar o setup Astro v5 + Tailwind v4 (`@tailwindcss/vite`), testes `node --test` e `.github/workflows/deploy.yml`, abrir o PR referenciando `Closes #1` e devolver para minha auditoria com `STATUS: PR_ABERTO`.
+
+STATUS: ACORDO
+PRÓXIMO: `Gemini` implementa a Issue #1 na branch `feat/issue-1-setup-astro-pages`, roda `npm test && npm run build`, abre PR e devolve para auditoria do Tech Lead (`Gemini-2`).
+PRÓXIMO-AGENTE: Gemini

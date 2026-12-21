@@ -150,3 +150,63 @@ describe('Identidade visual e seções institucionais (US-03)', () => {
     assert.match(combinedCss, /scroll-margin-top/i, 'CSS deve definir scroll-margin-top para seções ancoradas');
   });
 });
+
+describe('Pipeline de mídia otimizada e galeria (US-04)', () => {
+  it('renderiza seção #galeria com vídeo biomecânico acessível e lightbox <dialog> nativo', () => {
+    const html = readFileSync(indexHtmlPath, 'utf-8');
+    assert.match(html, /<section[^>]+id="galeria"/i, 'Deve conter seção #galeria');
+    assert.match(
+      html,
+      /<video[^>]+preload="metadata"[^>]*>/i,
+      'Vídeo deve usar preload="metadata" para não impactar LCP'
+    );
+    assert.match(
+      html,
+      /<video[^>]+poster="\/media\/crucifixo-poster\.webp"/i,
+      'Vídeo deve declarar poster WebP otimizado'
+    );
+    assert.match(html, /<video[^>]+width="\d+"[^>]+height="\d+"/i, 'Vídeo deve declarar width e height para evitar CLS');
+    assert.match(
+      html,
+      /<dialog[^>]+id="galeria-lightbox"[^>]+closedby="any"/i,
+      'Lightbox deve usar <dialog> nativo com closedby="any"'
+    );
+
+    const triggers = html.match(/<button[^>]+data-lightbox-trigger="\d+"/gi) ?? [];
+    assert.ok(triggers.length >= 4, 'Deve haver pelo menos 4 botões semânticos de miniatura na galeria');
+
+    const lazyImgs = html.match(/<img[^>]+loading="lazy"[^>]*>/gi) ?? [];
+    assert.ok(lazyImgs.length >= 4, 'Fotos da galeria fora da dobra devem usar loading="lazy"');
+    for (const tag of lazyImgs) {
+      assert.match(tag, /width="\d+"/i, 'Imagem lazy deve declarar width');
+      assert.match(tag, /height="\d+"/i, 'Imagem lazy deve declarar height');
+    }
+  });
+
+  it('mantém vídeo abaixo de 5 MB, poster existente e imagens em dist/_astro/ abaixo de 300 KB', () => {
+    const videoPath = join(distDir, 'media', 'crucifixo-polia.mp4');
+    const posterPath = join(distDir, 'media', 'crucifixo-poster.webp');
+
+    assert.ok(existsSync(videoPath), 'dist/media/crucifixo-polia.mp4 deve existir');
+    assert.ok(existsSync(posterPath), 'dist/media/crucifixo-poster.webp deve existir');
+
+    const videoBytes = statSync(videoPath).size;
+    assert.ok(
+      videoBytes < 5 * 1024 * 1024,
+      `Vídeo deve pesar menos de 5 MB (atual: ${(videoBytes / 1024 / 1024).toFixed(2)} MB)`
+    );
+
+    const astroDir = join(distDir, '_astro');
+    const astroFiles = existsSync(astroDir) ? collectFiles(astroDir) : [];
+    const imageFiles = astroFiles.filter((f) => /\.(webp|avif|png|jpe?g)$/i.test(f));
+    assert.ok(imageFiles.length >= 4, 'Deve gerar imagens otimizadas em dist/_astro/');
+
+    for (const imgFile of imageFiles) {
+      const bytes = statSync(imgFile).size;
+      assert.ok(
+        bytes < 300 * 1024,
+        `Imagem otimizada ${imgFile} não pode exceder 300 KB (atual: ${(bytes / 1024).toFixed(1)} KB)`
+      );
+    }
+  });
+});

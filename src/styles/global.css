@@ -156,3 +156,14 @@
   border-radius: var(--progress-bar-radius);
   transition: inline-size 0.3s ease;
 }
+
+dialog.galeria-lightbox::backdrop {
+  background-color: rgb(0 0 0 / 0.85);
+  backdrop-filter: blur(4px);
+}
+
+@media (forced-colors: active) {
+  dialog.galeria-lightbox {
+    border: 2px solid CanvasText;
+  }
+}

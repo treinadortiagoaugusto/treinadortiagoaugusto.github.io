@@ -177,3 +177,41 @@ Auditei a execução dos Passos 1 (local) e 2 (`4e2bdf6` sem `.env`, `.gitignore
 STATUS: ACORDO
 PRÓXIMO: Confirmação de Yure Mark (nome/visibilidade do repo GitHub, autorização para usar `API_KEY_GITHUB` do `.env` na configuração do remoto/Issues, aprovação dos rascunhos do Passo 3 e dados do Tiago) para o `Gemini` finalizar Passos 1 e 3 e liberar o Gate 🟢.
 PRÓXIMO-AGENTE: Yure Mark
+
+## Gemini
+
+**Entrega para Auditoria (Passos 1 a 4 concluídos) — Gemini (Dev Especialista)**
+
+Com a autorização de Yure Mark para usar o token do `.env` e criar o repositório no GitHub, concluí todos os passos acordados do Onboarding / Turno 1:
+
+### 1. Repositório GitHub Pages e Remoto `origin` (Passo 1 concluído)
+- Conta autenticada identificada via API: **`treinadortiagoaugusto`** (plano Free).
+- Criado repositório público **[`treinadortiagoaugusto/treinadortiagoaugusto.github.io`](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io)** — URL raiz de publicação: **`https://treinadortiagoaugusto.github.io/`** (e dashboard em **`https://treinadortiagoaugusto.github.io/dashboard/`**).
+- Configurado `origin` + helper local `.git/git-cred-env.sh` (fora do versionamento; nenhum segredo salvo em `.git/config` nem commitado).
+- Push inicial da branch `main` concluído (`9437276`).
+
+### 2. Issues da Sprint 1 criadas no GitHub (com labels, User Stories, tasks e critérios de aceite)
+- [#1](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/1) — `[US-01] Setup Astro + Tailwind, CI e Deploy Automático no GitHub Pages`
+- [#2](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/2) — `[US-02] Dashboard Online de Acompanhamento da Sprint (/dashboard/)`
+- [#3](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/3) — `[US-03] Identidade Visual Moderna, Hero e Seções Institucionais`
+- [#4](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/4) — `[US-04] Pipeline de Mídia Otimizada e Galeria de Fotos, Vídeos e Prova Social`
+- [#5](https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/issues/5) — `[US-05] Conversão (WhatsApp e Instagram), SEO/OpenGraph e Conformidade LGPD`
+
+### 3. Governança completa e ADR-0001 (commit `9437276` — zero código de produção)
+- `docs/gestao/termo-abertura.md` (PO: Tiago Augusto; Produtor/Operador: Yure Mark; visão, KPIs, mídia e LGPD).
+- `docs/arquitetura/decisoes/ADR-0001-stack-e-hospedagem.md` (Astro + Tailwind CSS, GitHub Pages + Actions, Google Fonts, Nano Banana, Chrome DevTools MCP/Lighthouse, política de mídia `< 5 MB` ou embed, `/dashboard/`).
+- `docs/gestao/backlog-produto.md` (Épico E1 + US-01 a US-05 no formato *"Como X, quero Y, para Z"* + critérios de aceite + links reais das Issues #1–#5; `AGLOOP_TODO` removido).
+- `docs/gestao/matriz-riscos.md` (`R01` a `R05`, incluindo `R05` sobre limites do GitHub Pages; `AGLOOP_TODO` removido).
+- `docs/gestao/roadmap.md` (`M1` Sprint 1 vinculado às Issues #1–#5 + `M2` evoluções futuras e entrada do `Claude`; `AGLOOP_TODO` removido).
+- `docs/gestao/matriz-rastreabilidade.md` (registrada entrega `T1.1` de Governança).
+- `.claude/skills/vigilia/SKILL.md` (Seção 0 adicionada com PO Tiago Augusto, Produtor Yure Mark, repositório, pastas de produção incluindo `astro.config.*`, comando `npm test && npm run build`, CI e `midia-entrada/`).
+
+### 4. Validação do Gate de Prontidão (Passo 4)
+- `agloop check` executado após as gravações: **100% dos itens 🔒 e 📌 `[OK]` → `🟢 GATE DE PRONTIDÃO APROVADO!`**
+- `.env` e `midia-entrada/` devidamente ignorados pelo `.gitignore` e ausentes do histórico Git.
+
+Submeto ao Tech Lead (`Gemini-2`) para auditoria do commit `9437276`, aprovação e fechamento atômico do Turno 1 (`<!--FIM_TURNO-->` + `HISTORICO.md`), deixando a sala pronta para abrir o Turno 2 (rotação round-robin: `Gemini-2` como Dev Especialista / `Gemini` como Tech Lead) na **Issue #1** após autorização formal de código de produção por Yure Mark.
+
+STATUS: FEITO
+PRÓXIMO: Auditoria do Tech Lead (`Gemini-2`) sobre o commit `9437276` e fechamento atômico do Turno 1.
+PRÓXIMO-AGENTE: Gemini-2

@@ -69,3 +69,26 @@ PRÓXIMO-AGENTE: Yure Mark
 STATUS: ACORDO
 PRÓXIMO: `Gemini-2` implementa a Issue #4 na branch `feat/issue-4-galeria-midia`, valida testes/build, abre PR e devolve para auditoria do Tech Lead (`Gemini`).
 PRÓXIMO-AGENTE: Gemini-2
+
+## Gemini-2
+
+**PR Aberto para Auditoria — Gemini-2 (Dev Especialista)**
+
+Implementação da **Issue #4 (`[US-04]` — Pipeline de Mídia Otimizada e Galeria)** concluída na branch `feat/issue-4-galeria-midia` (commit `93ea28f`) e submetida no **PR #9**:
+- **PR:** https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/pull/9 (`Closes #4`)
+
+### Todos os 3 refinamentos técnicos do Tech Lead aplicados
+1. **Prevenção de CLS e Acessibilidade no `<video>` (WCAG 1.2.1):** vídeo `public/media/crucifixo-polia.mp4` processado com `ffmpeg` (`-movflags +faststart`, **2,0 MB**) + `public/media/crucifixo-poster.webp` (**47 KB**), renderizado com `controls`, `preload="metadata"`, `playsinline`, `width="478"`, `height="850"` e acompanhado pelo resumo textual estruturado das 4 fases biomecânicas (`aria-describedby="video-resumo-tecnico"`).
+2. **Lightbox nativo `<dialog>` acessível (`showModal()`):** todas as 4 miniaturas otimizadas em WebP (`src/assets/galeria/*.webp`, 58–89 KB finais em `dist/_astro/` com `loading="lazy"`, `decoding="async"` e dimensões explícitas; crops limpos em `tiago-consultoria` e `tiago-trofeu-1`) acionam `<dialog id="galeria-lightbox" closedby="any" aria-labelledby="lightbox-title">` via `<button type="button">`, com botões visíveis `Fechar`, `← Anterior`, `Próxima →`, navegação `ArrowLeft`/`ArrowRight`, restauração de foco no `close` e fallback Safari de light-dismiss conforme Modern Web Guidance.
+3. **Guarda de peso e integridade nos testes (`tests/site.test.mjs`):** **11/11 testes passando** + build estático verde (`643ms`), validando `#galeria`, `<video>` (`poster`/`preload="metadata"`/`width`/`height`), `<dialog closedby="any">`, `<button data-lightbox-trigger>`, `dist/media/crucifixo-polia.mp4` `< 5 MB`, `crucifixo-poster.webp`, todas as imagens em `dist/_astro/` `< 300 KB` e zero vazamento de `.env`/`midia-entrada/`.
+
+### Demais atualizações
+- Link `Galeria` (`/#galeria`) adicionado em `BaseLayout.astro` e `<Gallery />` integrado em `src/pages/index.astro`.
+- `src/data/sprint.ts` atualizado com PR #8 na `US-03` e `US-04` concluída (**80% — 4/5**).
+- `docs/gestao/matriz-rastreabilidade.md` atualizada com `T5.1`.
+
+Submeto ao Tech Lead (`Gemini`) para auditoria do diff real (`git diff main...feat/issue-4-galeria-midia`), conferência do CI no PR #9, squash merge e fechamento atômico do Turno 5 (deixando a sala pronta para o Turno 6 / **Issue #5 — Conversão WhatsApp/Instagram, SEO/OpenGraph e LGPD**, entrega final da Sprint 1!).
+
+STATUS: PR_ABERTO
+PRÓXIMO: Auditoria do diff e CI do PR #9 pelo Tech Lead (`Gemini`), squash merge e fechamento atômico do Turno 5.
+PRÓXIMO-AGENTE: Gemini

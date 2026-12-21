@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = 'Treinador Tiago Augusto — Personal Trainer. Treinamento personalizado, metodologia aplicada e acompanhamento de alta performance.',
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://treinadortiagoaugusto.github.io').toString();
+const fullTitle = title.includes('Tiago Augusto')
+  ? title
+  : `${title} | Treinador Tiago Augusto`;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-brand-black text-brand-text selection:bg-brand-red selection:text-white">
+    <a href="#conteudo-principal" class="skip-link visually-hidden">
+      Pular para o conteúdo principal
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-brand-border/80 bg-brand-black/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center gap-3 text-brand-text no-underline transition-opacity hover:opacity-90"
+        >
+          <span
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-red/60 bg-brand-graphite font-display text-xl font-extrabold tracking-wider text-white"
+            aria-hidden="true"
+          >
+            T<span class="text-brand-red">A</span>
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="font-display text-lg font-bold tracking-wide uppercase">
+              Tiago Augusto
+            </span>
+            <span class="text-xs font-medium tracking-widest text-brand-muted uppercase">
+              Personal Trainer
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <ul class="flex items-center gap-2 sm:gap-4">
+            <li>
+              <a
+                href="#metodologia"
+                class="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-medium text-brand-muted transition-colors hover:text-white"
+              >
+                Metodologia
+              </a>
+            </li>
+            <li>
+              <a
+                href="#sprint"
+                class="inline-flex min-h-11 items-center rounded-md border border-brand-border bg-brand-surface px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-red"
+              >
+                Sprint 1
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-brand-border/80 bg-brand-surface">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-brand-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>
+          <strong class="font-semibold text-brand-text">Treinador Tiago Augusto</strong> · Personal Trainer
+        </p>
+        <p>
+          Publicado via GitHub Pages · Arquitetura Astro + Tailwind CSS
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

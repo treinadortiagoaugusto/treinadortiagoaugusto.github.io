@@ -1,0 +1,40 @@
+---
+import { TRAINER_PROFILE } from '../data/profile';
+
+const { faq } = TRAINER_PROFILE;
+---
+
+<section id="faq" class="border-b border-brand-border/70">
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+    <div class="text-left sm:text-center">
+      <p class="text-xs font-bold tracking-widest text-brand-red uppercase">{faq.eyebrow}</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-wide text-white uppercase sm:text-5xl">
+        {faq.heading}
+      </h2>
+    </div>
+
+    <div class="mt-10 space-y-3">
+      {
+        faq.items.map((item) => (
+          <details
+            name="faq-tiago"
+            class="native-disclosure rounded-xl border border-brand-border bg-brand-surface transition-colors open:border-brand-red/70"
+          >
+            <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-base font-semibold text-white">
+              <span>{item.question}</span>
+              <span
+                class="disclosure-chevron inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brand-border bg-brand-black font-mono text-lg leading-none text-brand-red transition-transform"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <div class="border-t border-brand-border/60 px-5 py-4 text-sm leading-relaxed text-brand-muted sm:text-base">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

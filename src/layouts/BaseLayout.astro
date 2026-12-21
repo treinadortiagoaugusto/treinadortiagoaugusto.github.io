@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logoTa from '../assets/logo-ta.webp';
 import '../styles/global.css';
 
 interface Props {
@@ -10,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = 'Treinador Tiago Augusto — Personal Trainer. Treinamento personalizado, metodologia aplicada e acompanhamento de alta performance.',
+  description = 'Treinador Tiago Augusto — Personal Trainer. Treinamento personalizado, biomecânica aplicada e acompanhamento de alta performance.',
   canonicalPath = '/',
   noindex = false,
 } = Astro.props;
@@ -19,6 +21,13 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://treinadortiag
 const fullTitle = title.includes('Tiago Augusto')
   ? title
   : `${title} | Treinador Tiago Augusto`;
+
+const navLinks = [
+  { href: '/#sobre', label: 'Sobre' },
+  { href: '/#metodologia', label: 'Metodologia' },
+  { href: '/#modalidades', label: 'Modalidades' },
+  { href: '/#faq', label: 'FAQ' },
+];
 ---
 
 <!DOCTYPE html>
@@ -51,48 +60,94 @@ const fullTitle = title.includes('Tiago Augusto')
       Pular para o conteúdo principal
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-brand-border/80 bg-brand-black/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <header class="sticky top-0 z-40 border-b border-brand-border/80 bg-brand-black/95 backdrop-blur-md">
+      <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a
           href="/"
-          class="inline-flex min-h-11 items-center gap-3 text-brand-text no-underline transition-opacity hover:opacity-90"
+          class="inline-flex min-h-11 shrink-0 items-center gap-3 text-brand-text no-underline transition-opacity hover:opacity-90"
         >
-          <span
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-red/60 bg-brand-graphite font-display text-xl font-extrabold tracking-wider text-white"
-            aria-hidden="true"
-          >
-            T<span class="text-brand-red">A</span>
-          </span>
+          <Image
+            src={logoTa}
+            alt="Logo TA Personal Trainer Tiago Augusto"
+            width={44}
+            height={44}
+            loading="eager"
+            fetchpriority="high"
+            class="h-11 w-11 rounded-lg border border-brand-border/80 bg-black object-cover"
+          />
           <span class="flex flex-col leading-tight">
-            <span class="font-display text-lg font-bold tracking-wide uppercase">
+            <span class="font-display text-lg font-extrabold tracking-wide uppercase sm:text-xl">
               Tiago Augusto
             </span>
-            <span class="text-xs font-medium tracking-widest text-brand-muted uppercase">
+            <span class="text-[11px] font-semibold tracking-widest text-brand-muted uppercase">
               Personal Trainer
             </span>
           </span>
         </a>
 
-        <nav aria-label="Navegação principal">
-          <ul class="flex items-center gap-2 sm:gap-4">
-            <li>
+        <nav aria-label="Navegação principal" class="hidden md:block">
+          <ul class="flex items-center gap-1 lg:gap-2">
+            {
+              navLinks.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-medium text-brand-muted transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="ml-2">
               <a
-                href="/#metodologia"
-                class="inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-medium text-brand-muted transition-colors hover:text-white"
+                href="/#contato"
+                class="inline-flex min-h-11 items-center rounded-lg bg-brand-red-strong px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-red"
               >
-                Metodologia
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#sprint"
-                class="inline-flex min-h-11 items-center rounded-md border border-brand-border bg-brand-surface px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-red"
-              >
-                Sprint 1
+                Avaliar treino
               </a>
             </li>
           </ul>
         </nav>
+
+        <details class="native-disclosure mobile-nav-disclosure relative md:hidden">
+          <summary
+            aria-label="Abrir menu de navegação"
+            class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-brand-border bg-brand-surface px-3 text-sm font-semibold text-white transition-colors hover:border-brand-red"
+          >
+            <span class="mobile-nav-icon-open" aria-hidden="true">☰</span>
+            <span class="mobile-nav-icon-close" aria-hidden="true">✕</span>
+            <span>Menu</span>
+          </summary>
+
+          <nav
+            aria-label="Menu mobile"
+            class="absolute right-0 mt-2 w-60 rounded-xl border border-brand-border bg-brand-surface p-2 shadow-2xl"
+          >
+            <ul class="flex flex-col gap-1">
+              {
+                navLinks.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="flex min-h-11 items-center rounded-lg px-3.5 py-2 text-sm font-medium text-brand-text transition-colors hover:bg-brand-graphite hover:text-white"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+              <li class="mt-1 border-t border-brand-border pt-2">
+                <a
+                  href="/#contato"
+                  class="flex min-h-11 items-center justify-center rounded-lg bg-brand-red-strong px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-red"
+                >
+                  Avaliar treino
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </details>
       </div>
     </header>
 

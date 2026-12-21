@@ -110,3 +110,43 @@ describe('Dashboard online da Sprint (/dashboard/ — US-02)', () => {
     assert.match(homeHtml, /href="\/dashboard\/"/i, 'A página inicial deve linkar para /dashboard/');
   });
 });
+
+describe('Identidade visual e seções institucionais (US-03)', () => {
+  it('renderiza todas as seções institucionais com âncoras e FAQ nativo acessível', () => {
+    const html = readFileSync(indexHtmlPath, 'utf-8');
+
+    for (const id of ['sobre', 'metodologia', 'modalidades', 'faq', 'contato']) {
+      assert.match(html, new RegExp(`<section[^>]+id="${id}"`, 'i'), `Deve conter seção #${id}`);
+    }
+
+    const faqItems = html.match(/<details[^>]+name="faq-tiago"/gi) ?? [];
+    assert.ok(faqItems.length >= 5, 'Deve renderizar pelo menos 5 perguntas no acordeão nativo do FAQ');
+    for (const [, summaryInner] of html.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/gi)) {
+      assert.doesNotMatch(
+        summaryInner,
+        /<h[1-6][\s>]/i,
+        'Não deve aninhar headings dentro de <summary>'
+      );
+    }
+  });
+
+  it('otimiza a logo acima da dobra com loading="eager", fetchpriority="high" e dimensões explícitas', () => {
+    const html = readFileSync(indexHtmlPath, 'utf-8');
+    const logoImgs = html.match(/<img[^>]+alt="[^"]*TA Personal Trainer[^"]*"[^>]*>/gi) ?? [];
+    assert.ok(logoImgs.length >= 2, 'Logo oficial TA deve aparecer no cabeçalho e no Hero');
+
+    for (const tag of logoImgs) {
+      assert.match(tag, /loading="eager"/i, 'Logo acima da dobra deve usar loading="eager"');
+      assert.match(tag, /fetchpriority="high"/i, 'Logo acima da dobra deve usar fetchpriority="high"');
+      assert.match(tag, /width="\d+"/i, 'Logo deve declarar width explícito');
+      assert.match(tag, /height="\d+"/i, 'Logo deve declarar height explícito');
+    }
+  });
+
+  it('gera CSS com scroll-margin-top para compensar o cabeçalho sticky', () => {
+    const cssFiles = collectFiles(distDir).filter((file) => file.endsWith('.css'));
+    assert.ok(cssFiles.length > 0, 'Deve gerar ao menos um arquivo CSS em dist/');
+    const combinedCss = cssFiles.map((file) => readFileSync(file, 'utf-8')).join('\n');
+    assert.match(combinedCss, /scroll-margin-top/i, 'CSS deve definir scroll-margin-top para seções ancoradas');
+  });
+});

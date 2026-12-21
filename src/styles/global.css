@@ -34,6 +34,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   h1,
   h2,
   h3 {
@@ -41,7 +45,7 @@
     letter-spacing: 0.015em;
   }
 
-  :where(a:any-link, button, [tabindex="-1"]):focus-visible {
+  :where(a:any-link, button, summary, [tabindex="-1"]):focus-visible {
     outline: 3px solid var(--color-brand-red);
     outline-offset: 3px;
   }
@@ -72,6 +76,27 @@
   text-decoration: none;
 }
 
+/* Acordeão FAQ e menu mobile nativos (<details>) — zero JS */
+.native-disclosure > summary {
+  list-style: none;
+}
+
+.native-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.native-disclosure[open] .disclosure-chevron {
+  transform: rotate(45deg);
+}
+
+.mobile-nav-disclosure[open] .mobile-nav-icon-open {
+  display: none;
+}
+
+.mobile-nav-disclosure:not([open]) .mobile-nav-icon-close {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -87,7 +112,7 @@
 }
 
 @media (forced-colors: active) {
-  :where(a:any-link, button):focus-visible {
+  :where(a:any-link, button, summary):focus-visible {
     outline: 3px solid Highlight;
   }
 

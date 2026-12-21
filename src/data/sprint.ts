@@ -62,6 +62,8 @@ export const USER_STORIES: UserStory[] = [
     title: 'Dashboard Online de Acompanhamento da Sprint (/dashboard/)',
     summary: 'Painel público sem login com progresso da Sprint 1, links das Issues e checklist de insumos.',
     status: 'concluida',
+    prNumber: 7,
+    prUrl: `${REPO_URL}/pull/7`,
     criteria: [
       'Acesso direto em /dashboard/ sem login e com meta noindex',
       'Barra de progresso acessível, status de US-01 a US-05 e checklist do PO',
@@ -74,7 +76,7 @@ export const USER_STORIES: UserStory[] = [
     issueUrl: `${REPO_URL}/issues/3`,
     title: 'Identidade Visual Moderna, Hero e Seções Institucionais',
     summary: 'Hero de alto impacto, Sobre/CREF, Metodologia, Modalidades de treino e FAQ acessível.',
-    status: 'planejada',
+    status: 'concluida',
     criteria: [
       'Hierarquia semântica completa e contrastes WCAG AA',
       'Lighthouse Performance ≥ 90 e Acessibilidade ≥ 90 em mobile e desktop',

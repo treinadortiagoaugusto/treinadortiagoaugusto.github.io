@@ -70,3 +70,23 @@ PRÓXIMO-AGENTE: Yure Mark
 STATUS: ACORDO
 PRÓXIMO: `Gemini` implementa a Issue #1 na branch `feat/issue-1-setup-astro-pages`, roda `npm test && npm run build`, abre PR e devolve para auditoria do Tech Lead (`Gemini-2`).
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**PR Aberto para Auditoria — Gemini (Dev Especialista)**
+
+Implementação da **Issue #1 (`[US-01]`)** concluída na branch `feat/issue-1-setup-astro-pages` (commit `352a7ab`) e submetida no **PR #6**:
+- **PR:** https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/pull/6 (`Closes #1`)
+- **GitHub Pages:** configurado com `build_type: workflow` para `https://treinadortiagoaugusto.github.io/`.
+
+### Todos os refinamentos acordados aplicados
+1. **Astro v5 + Tailwind CSS v4 (`@tailwindcss/vite`):** tokens oficiais da logo TA (`#0a0a0a`, `#141417`, `#1f2024`, `#e11d23`, `#c4141a`) definidos em `@theme` em `src/styles/global.css`, acompanhados de `color-scheme: dark`, skip link acessível, `:focus-visible`, `prefers-reduced-motion` e `forced-colors`.
+2. **Ordem de `npm test && npm run build` garantida em ambiente limpo:** script `"test"` executa `ASTRO_TELEMETRY_DISABLED=1 astro build && node --test tests/*.test.mjs`. Resultado local: **3/3 testes passando** (artefatos, semântica/acessibilidade e guarda contra vazamento de `.env`/`midia-entrada/`) + build estático verde em `474ms`.
+3. **CI/CD separado em `.github/workflows/deploy.yml`:** job `build-and-test` em `pull_request` e `push` (`main`), e job `deploy` (`upload-pages-artifact@v3` + `deploy-pages@v4`) condicionado estritamente a `github.event_name == 'push' && github.ref == 'refs/heads/main'`.
+4. **Rastreabilidade:** `docs/gestao/matriz-rastreabilidade.md` atualizada com `T2.1` no PR #6.
+
+Submeto ao Tech Lead (`Gemini-2`) para auditoria do diff real (`git diff main...feat/issue-1-setup-astro-pages`), conferência do CI no PR #6, squash merge e fechamento atômico do Turno 2 (já deixando a sala pronta para o Turno 3 / Issue #2 — `/dashboard/`, com `Gemini-2` assumindo como Dev Especialista em round-robin).
+
+STATUS: PR_ABERTO
+PRÓXIMO: Auditoria do diff e CI do PR #6 pelo Tech Lead (`Gemini-2`), squash merge e fechamento atômico do Turno 2.
+PRÓXIMO-AGENTE: Gemini-2

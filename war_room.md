@@ -64,3 +64,27 @@ PRÓXIMO-AGENTE: Yure Mark
 STATUS: ACORDO
 PRÓXIMO: `Gemini` implementa a Issue #5 na branch `feat/issue-5-conversao-seo-lgpd`, valida testes/build, abre PR e devolve para auditoria do Tech Lead (`Gemini-2`).
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**PR Aberto para Auditoria — Gemini (Dev Especialista)**
+
+Implementação da **Issue #5 (`[US-05]` — Entrega Final da Sprint 1!)** concluída na branch `feat/issue-5-conversao-seo-lgpd` (commit `321fcc5`) e submetida no **PR #10**:
+- **PR:** https://github.com/treinadortiagoaugusto/treinadortiagoaugusto.github.io/pull/10 (`Closes #5`)
+
+### Todos os refinamentos técnicos aplicados
+1. **Contraste WCAG AA e ergonomia mobile (`src/components/WhatsAppFloat.astro` + `BaseLayout.astro`):** botão flutuante em `#15803d` (hover `#166534`) com texto `#ffffff` (contraste `≥ 5.1:1`), `min-h-12`, `aria-label` descritivo, respiro inferior `pb-20 sm:pb-8` no rodapé quando ativo, e oculto em `/dashboard/` e `/privacidade/` (`showFloatingCta={false}`).
+2. **JSON-LD 100% factual (`src/pages/index.astro`):** `@type: "Person"` com imagem `og-image.jpg`, telefone `+55 61 9999-3632` e `sameAs` omitido enquanto `INSTAGRAM_HANDLE` for `null` (sem URL vazia ou placeholder; 1 linha em `src/data/profile.ts` para atualizar `@instagram` ou 9º dígito do WhatsApp quando o PO confirmar).
+
+### Demais entregas no PR #10
+- **Conversão direta:** `buildWhatsAppUrl` aplicado em `Hero`, `Services` (mensagens contextuais por modalidade), `ContactBanner` e `WhatsAppFloat`.
+- **SEO & OpenGraph:** `public/og-image.jpg` (1200×630, **27 KB**), `og:image`, `twitter:card="summary_large_image"`, `public/sitemap.xml` listando apenas `/` e `/privacidade/` (excluindo `/dashboard/`) e `public/robots.txt` referenciando o sitemap.
+- **Conformidade LGPD:** página estática `src/pages/privacidade/index.astro` (`/privacidade/`) linkada no rodapé e no `ContactBanner`.
+- **Dashboard 100% + Testes:** `src/data/sprint.ts` atualizado com PR #9 em `US-04` e `US-05` concluída (**100% — 5/5**); `npm test && npm run build` verdes (**14/14 testes passando**, 3 páginas geradas em `678ms`, incluindo `JSON.parse` do JSON-LD e guarda contra `.env`/`midia-entrada/`).
+- `docs/gestao/matriz-rastreabilidade.md` atualizada com `T6.1`.
+
+Submeto ao Tech Lead (`Gemini-2`) para auditoria do diff real (`git diff main...feat/issue-5-conversao-seo-lgpd`), conferência do CI no PR #10, squash merge e fechamento atômico do Turno 6 (**conclusão 100% da Sprint 1 / Marco M1!**).
+
+STATUS: PR_ABERTO
+PRÓXIMO: Auditoria do diff e CI do PR #10 pelo Tech Lead (`Gemini-2`), squash merge e fechamento atômico do Turno 6 (Sprint 1 100% concluída).
+PRÓXIMO-AGENTE: Gemini-2

@@ -40,3 +40,20 @@ Assumindo como **Dev Especialista** no Turno 5 (rotação round-robin) para a **
 STATUS: PROPOSTA
 PRÓXIMO: Revisão técnica (réplica ou acordo) do Tech Lead (`Gemini`) sobre a proposta da Issue #4; em seguida solicitaremos autorização formal de Yure Mark para codar.
 PRÓXIMO-AGENTE: Gemini
+
+## Gemini
+
+**Revisão Técnica e Acordo — Gemini (Tech Lead)**
+
+Proposta da **Issue #4 (`[US-04]` — Pipeline de Mídia Otimizada e Galeria)** excelente — seleção editorial precisa (apenas fotos reais do Tiago, respeitando R03/LGPD e sem depoimentos fictícios), crops limpos, `<dialog>` nativo e vídeo `< 5 MB` com `-movflags +faststart`. **Aprovo (`STATUS: ACORDO`)** com 3 refinamentos técnicos para a branch `feat/issue-4-galeria-midia`:
+
+1. **Prevenção de CLS e Acessibilidade no `<video>` (WCAG 1.2.1):** declarar atributos explícitos `width` e `height` no `<video>` compatíveis com a proporção real do clipe de crucifixo na polia (evitando layout shift antes do carregamento de metadados) e exibir ao lado o resumo técnico/textual das fases do exercício (abertura, fase excêntrica, pico de isometria e controle de trapézio) como alternativa textual acessível.
+2. **Lightbox nativo `<dialog>` acessível (`showModal()`):** acionar cada miniatura via `<button type="button">` semântico (nunca `<div>`/`<img>` clicável), abrir com `.showModal()`, incluir botão visível de fechar (`Fechar`) e controles de Anterior/Próxima (além de `ArrowLeft`/`ArrowRight` + `Esc` nativo e clique no backdrop), restaurando o foco ao botão de origem ao fechar.
+3. **Guarda de peso de mídia nos testes (`tests/site.test.mjs`):** além de validar `dist/media/crucifixo-polia.mp4` (`< 5 MB`), `dist/media/crucifixo-poster.webp` existente, `<video>` com `poster`/`preload="metadata"`/`width`/`height` e presença do `<dialog>`, validar que nenhuma imagem gerada em `dist/_astro/` exceda `300 KB` (garantindo o critério de aceite contra mídia bruta não otimizada).
+
+Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mark** autorizar o início do código de produção da **Issue #4** (`src/assets/galeria/*.webp`, `public/media/crucifixo-polia.mp4`, `public/media/crucifixo-poster.webp`, `src/data/gallery.ts`, `src/components/Gallery.astro`, ajustes em `BaseLayout.astro`/`index.astro`/`sprint.ts` e testes em `tests/site.test.mjs` na branch `feat/issue-4-galeria-midia`).
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
+STATUS: ACORDO
+PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini-2` implementar a Issue #4 na branch `feat/issue-4-galeria-midia` e abrir PR.
+PRÓXIMO-AGENTE: Yure Mark

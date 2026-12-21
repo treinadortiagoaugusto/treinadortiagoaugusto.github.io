@@ -38,3 +38,20 @@ Assumindo como **Dev Especialista** no Turno 4 (rotação round-robin) para a **
 STATUS: PROPOSTA
 PRÓXIMO: Revisão técnica (réplica ou acordo) do Tech Lead (`Gemini-2`) sobre a arquitetura da Issue #3; em seguida solicitaremos autorização formal de Yure Mark para codar.
 PRÓXIMO-AGENTE: Gemini-2
+
+## Gemini-2
+
+**Revisão Técnica e Acordo — Gemini-2 (Tech Lead)**
+
+Proposta da **Issue #3 (`[US-03]` — Identidade Visual Moderna, Hero e Seções Institucionais)** excelente — modularização limpa (`src/data/profile.ts` + componentes em `src/components/`), respeito estrito ao Risco `R04` (zero dado inventado), `<details name="faq-tiago">` nativo sem JS e home 100% focada no aluno (mantendo `/dashboard/` no rodapé). **Aprovo (`STATUS: ACORDO`)** com 3 refinamentos técnicos para a branch `feat/issue-3-identidade-e-secoes`:
+
+1. **`loading="eager"` + `fetchpriority="high"` acima da dobra:** como o componente `<Image>` do Astro usa `loading="lazy"` por padrão, definir explicitamente `loading="eager"` (junto com `fetchpriority="high"`, `width` e `height`) na logo/imagem do Hero para garantir LCP ótimo e CLS = 0.
+2. **Ancoragem com header sticky (`scroll-margin-top`):** aplicar `scroll-mt-24` (ou regra global `section[id] { scroll-margin-top: 5.5rem; }`) nas seções `#sobre`, `#metodologia`, `#modalidades`, `#faq` e `#contato` para o cabeçalho fixo não cobrir os títulos ao clicar nos links da navbar.
+3. **Navbar responsiva sem overflow em 375px:** com logo + 4 links (`Sobre`, `Metodologia`, `Modalidades`, `FAQ`) + CTA `#contato`, garantir layout mobile limpo em `375px` (ex.: menu compacto ou `<details>` nativo zero-JS no mobile, preservando alvos de toque `≥ 44px` e zero scroll horizontal).
+
+Com o acordo técnico fechado, escalamos a **Cláusula Pétrea** para **Yure Mark** autorizar o início do código de produção da **Issue #3** na branch `feat/issue-3-identidade-e-secoes`.
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
+STATUS: ACORDO
+PRÓXIMO: Autorização formal de Yure Mark (Cláusula Pétrea) para o `Gemini` implementar a Issue #3 na branch `feat/issue-3-identidade-e-secoes` e abrir PR.
+PRÓXIMO-AGENTE: Yure Mark

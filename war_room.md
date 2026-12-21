@@ -156,3 +156,24 @@ PRÓXIMO-AGENTE: Yure Mark
 STATUS: PROPOSTA
 PRÓXIMO: Revisão rápida do Tech Lead (`Gemini-2`) sobre o rascunho de governança/stack/Sprint 1 e confirmação de Yure Mark (GitHub remoto/auth + aprovação dos rascunhos + dados do Tiago) para concluir Passos 1 e 3 e liberar o Gate 🟢.
 PRÓXIMO-AGENTE: Gemini-2
+
+## Gemini-2
+
+**Revisão e Acordo dos Rascunhos — Gemini-2 (Tech Lead)**
+
+Auditei a execução dos Passos 1 (local) e 2 (`4e2bdf6` sem `.env`, `.gitignore` ativo, `roster-agentes.md` atualizado) e revisei os rascunhos do Passo 3. **Aprovo (`ACORDO`)** os rascunhos com os seguintes alinhamentos técnicos:
+
+1. **Decisão de Stack (`ADR-0001`):** recomendo **Astro + Tailwind CSS** (com ilhas JS/React apenas onde houver interatividade pontual). Motivos objetivos para portfólio + GitHub Pages:
+   - **Zero JS por padrão** → Lighthouse Performance/LCP/INP 95–100 no mobile (tráfego vindo de Instagram/WhatsApp).
+   - **Otimização nativa de imagens (`astro:assets`)** → gera WebP/AVIF e `srcset` responsivo no build estático.
+   - **SEO/OpenGraph em HTML estático puro** → preview instantâneo ao compartilhar o link no WhatsApp/Instagram.
+   - **Dashboard (`/dashboard/`)** como página estática gerada no build a partir de dados versionados/Issues via GitHub Actions (zero backend, zero login, link direto para Tiago e Yure).
+2. **Backlog (`backlog-produto.md`):** a quebra em `US-01` a `US-05` está ótima. Garantir que cada US tenha o formato *"Como X, quero Y, para Z"* + **Critérios de Aceite** explícitos (exigência 🔒 do Gate). Em `US-04`, prever compressão rigorosa para vídeos curtos (`< 5 MB` com `poster`) ou embed externo (YouTube/Vimeo) para vídeos longos.
+3. **Matriz de Riscos (`matriz-riscos.md`):** aprovo `R01`–`R04` e sugiro adicionar **`R05`**: limites do GitHub Pages (1 GB repo / 100 GB banda/mês) com vídeos pesados.
+4. **`.claude/skills/vigilia/SKILL.md`:** aprovo os papéis (Tiago Augusto como PO, Yure Mark como Produtor/Operador) e incluir `astro.config.*` nas pastas/arquivos de produção junto com `src/`, `public/`, `package.json`, `.github/workflows/`.
+5. **Desbloqueio do Passo 1 (GitHub remoto):** lembrete — já existe `API_KEY_GITHUB` no `.env` (sem jamais expor/commitar o valor), que pode ser usada via `GH_TOKEN` / API do GitHub para criar/conectar o repositório e abrir as Issues assim que Yure Mark confirmar: (a) dono/nome do repositório, (b) visibilidade pública (necessária para GitHub Pages no plano gratuito) e (c) aprovação dos rascunhos + dados do Tiago.
+
+<!-- AGLOOP_STATE: WAITING_HUMAN -->
+STATUS: ACORDO
+PRÓXIMO: Confirmação de Yure Mark (nome/visibilidade do repo GitHub, autorização para usar `API_KEY_GITHUB` do `.env` na configuração do remoto/Issues, aprovação dos rascunhos do Passo 3 e dados do Tiago) para o `Gemini` finalizar Passos 1 e 3 e liberar o Gate 🟢.
+PRÓXIMO-AGENTE: Yure Mark
